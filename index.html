@@ -100,6 +100,12 @@ footer{text-align:center;padding:60px 20px 75px;color:#a99bb9;font-size:12px;lin
 @media(max-width:700px){.gallery{gap:13px}.gallery .tile{border-width:5px;border-bottom-width:22px}.gallery .tile:nth-child(4n+2){transform:translateY(8px) rotate(1deg)}}
 @media(prefers-reduced-motion:reduce){.gallery .tile,.p-date,.when-card:before{transition:none}}
 
+
+/* Keep each open-when note directly attached to its own card */
+.when-item{min-width:0;display:flex;flex-direction:column;gap:0}
+.when-item .when-card{width:100%;flex:1}
+.when-item .when-message{margin-top:9px}
+
 </style>
 </head>
 <body class="pin-locked">
@@ -212,11 +218,10 @@ footer{text-align:center;padding:60px 20px 75px;color:#a99bb9;font-size:12px;lin
 <section id="openwhen" class="reveal">
  <div class="heading"><div class="eyebrow">A few words for different days</div><h2>Open when...</h2><p>Little reminders for whichever kind of day you're having. Tap an envelope to open it. ♡</p></div>
  <div class="when-grid">
-  <button class="when-card" type="button" data-letter="miss"><b>✉ WHEN YOU MISS ME</b><span>A little reminder that distance doesn't erase a good memory.</span></button>
-  <button class="when-card" type="button" data-letter="low"><b>✉ WHEN YOU FEEL LOW</b><span>Take things one step at a time. You don't have to solve everything today.</span></button>
-  <button class="when-card" type="button" data-letter="win"><b>✉ WHEN YOU ACHIEVE SOMETHING</b><span>Pause, feel proud, and give yourself credit for the effort it took.</span></button>
+  <div class="when-item"><button class="when-card" type="button" data-letter="miss" aria-expanded="false"><b>✉ WHEN YOU MISS ME</b><span>A little reminder that distance doesn't erase a good memory.</span></button><div class="when-message" aria-live="polite"></div></div>
+  <div class="when-item"><button class="when-card" type="button" data-letter="low" aria-expanded="false"><b>✉ WHEN YOU FEEL LOW</b><span>Take things one step at a time. You don't have to solve everything today.</span></button><div class="when-message" aria-live="polite"></div></div>
+  <div class="when-item"><button class="when-card" type="button" data-letter="win" aria-expanded="false"><b>✉ WHEN YOU ACHIEVE SOMETHING</b><span>Pause, feel proud, and give yourself credit for the effort it took.</span></button><div class="when-message" aria-live="polite"></div></div>
  </div>
- <div class="when-message" id="whenMessage" aria-live="polite"></div>
 </section>
 
 <section id="letter" class="reveal">
@@ -264,7 +269,7 @@ Happy Birthday, Kittu. You deserve the very best. ♡</div><div class="sign">Wit
      <img src="assets/surprise/surprise-02.jpg" alt="Another special memory together">
      <img src="assets/surprise/surprise-03.jpg" alt="One more special memory together">
     </div>
-    <p id="customMessage" style="white-space:pre-line;text-align:left;line-height:1.9;margin:24px auto 0;max-width:680px">Happy Birthday bachaa 🎂❤️, I love you aa p bhut precious ho mere liye 🥹💗 me hmesha sochta tha ki mere pass koi nhi h jo meri sune meri care kre pr pta nhi mene konse ache kaam kiye the Jo mujhe aap mili. 🫶🏻✨
+    <p id="customMessage" style="white-space:pre-line;text-align:left;line-height:1.9;margin:24px auto 0;max-width:680px">Happy Birthday bachaa 🎂❤️, I love you bacha aap bhut precious ho mere liye 🥹💗 me hmesha sochta tha ki mere pass koi nhi h jo meri sune meri care kre pr pta nhi mene konse ache kaam kiye the Jo mujhe aap mili. 🫶🏻✨
 
 Aap bhut pyaari ho mera bchaa ho aap or me aapka hu sirf or sirf aapka ❤️ aapke pass koi bhi jaye to mujhe bhut jealousy hoti h kyuki me manta hu ki aap pr sirf or sirf mera haq h or kisika nhi 🥺 aapke bina me adhura hu kuchh nhi hu aapke bina aap hi ho mere jivan ka ujala 🌷🌙.
 
@@ -313,7 +318,7 @@ const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersect
 
 document.querySelectorAll('.map-star').forEach(button=>button.addEventListener('click',()=>{const target=document.getElementById(button.dataset.target);if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));
 const whenNotes={miss:'Some moments are worth keeping close. Think of a memory that makes you smile, take a breath, and remember that you are cared for. ♡',low:'You do not need to have everything figured out today. Rest if you need to, ask someone you trust for support, and take the next small step. You can do this one day at a time. ♡',win:'Look at you, making progress! I hope you take a moment to feel proud of yourself. Your effort matters, and this is worth celebrating. Keep going at your own pace. ♡'};
-document.querySelectorAll('.when-card').forEach(button=>button.addEventListener('click',()=>{const box=document.getElementById('whenMessage');const key=button.dataset.letter;const wasOpen=box.classList.contains('open')&&box.dataset.active===key;box.textContent=wasOpen?'':whenNotes[key];box.dataset.active=wasOpen?'':key;box.classList.toggle('open',!wasOpen)}));
+document.querySelectorAll('.when-item').forEach(item=>{const button=item.querySelector('.when-card');const box=item.querySelector('.when-message');button.addEventListener('click',()=>{const opening=!box.classList.contains('open');box.textContent=opening?whenNotes[button.dataset.letter]:'';box.classList.toggle('open',opening);button.setAttribute('aria-expanded',String(opening))})});
 
 
 const lightbox=document.getElementById('photoLightbox');
