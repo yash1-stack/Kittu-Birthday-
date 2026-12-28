@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100d20">
+<title>For Kittu ✦ A Little Universe</title>
+<style>
+:root{--bg:#100d20;--ink:#fff5fa;--muted:#c8bdd4;--pink:#ffadd0;--lav:#c9b8ff;--gold:#f7dfb0;--line:#ffffff24;--panel:#ffffff0b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% -10%,#49305e 0,transparent 48%),radial-gradient(ellipse at 0 65%,#2c1b42 0,transparent 40%),#100d20}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.65;background-image:radial-gradient(1px 1px at 20px 30px,#fff 98%,transparent),radial-gradient(2px 2px at 130px 80px,#ffd6e8 98%,transparent),radial-gradient(1px 1px at 70px 150px,#fff 98%,transparent);background-size:190px 190px;animation:drift 35s linear infinite}
+@keyframes drift{to{transform:translateY(-190px)}}@keyframes float{50%{transform:translateY(-10px)}}@keyframes glow{50%{text-shadow:0 0 32px #ff9fc877,0 0 70px #bca3ff55}}
+a{color:inherit;text-decoration:none}.nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(18px,5vw,70px);font:12px Arial,sans-serif;letter-spacing:.12em;color:#e8d9ef}.brand{color:var(--pink);font-family:Georgia,serif;font-size:18px;letter-spacing:.04em}.nav a:last-child{border:1px solid var(--line);border-radius:30px;padding:10px 15px}
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 20px 60px;position:relative}.hero-inner{max-width:760px}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--lav)}.moon{font-size:52px;display:block;margin:25px 0 14px;animation:float 5s ease-in-out infinite;filter:drop-shadow(0 0 24px #ffb6d9)}h1{font-size:clamp(58px,12vw,118px);font-weight:400;line-height:.92;letter-spacing:-.055em;margin:10px 0 22px;background:linear-gradient(110deg,#fff7fb 10%,#ffb1d1 52%,#cbbaff 92%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:glow 5s ease-in-out infinite}.hero p{font-size:clamp(16px,2.5vw,20px);line-height:1.8;color:var(--muted);max-width:570px;margin:0 auto 28px}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #d9a6ca88;border-radius:40px;padding:14px 22px;background:linear-gradient(110deg,#ffadd01c,#c9b8ff1c);color:#fff;font:12px Arial,sans-serif;letter-spacing:.08em;cursor:pointer;transition:.25s}.btn:hover{transform:translateY(-3px);background:#ffadd033;box-shadow:0 12px 35px #d78bb52b}.scrollhint{position:absolute;bottom:27px;left:0;right:0;color:#a99bb9;font:9px Arial,sans-serif;letter-spacing:.28em}
+section{padding:88px 20px;max-width:1060px;margin:auto}.heading{text-align:center;margin:0 auto 34px;max-width:680px}.heading h2{font-size:clamp(35px,6vw,58px);font-weight:400;letter-spacing:-.035em;margin:13px 0;color:#ffeaf3}.heading p{color:var(--muted);line-height:1.8;font-size:15px}.glass{border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#ffffff12,#ffffff05);box-shadow:0 22px 80px #0003;padding:clamp(22px,5vw,48px);backdrop-filter:blur(12px)}
+.countwrap{text-align:center}.countgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:570px;margin:28px auto 8px}.countbox{padding:20px 8px;border:1px solid #ffffff1b;border-radius:18px;background:#ffffff08}.countbox b{display:block;font-size:clamp(30px,6vw,48px);font-weight:400;color:var(--pink)}.countbox span{font:9px Arial,sans-serif;letter-spacing:.2em;color:var(--muted)}
+.bigwish{text-align:center}.bigwish .cake{font-size:50px}.bigwish h3{font-size:clamp(34px,7vw,65px);font-weight:400;margin:18px 0;background:linear-gradient(90deg,#ffd5e5,#d2c3ff);-webkit-background-clip:text;background-clip:text;color:transparent}.bigwish p{max-width:620px;margin:auto;color:var(--muted);line-height:1.9}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.tile{aspect-ratio:4/5;border-radius:17px;border:1px dashed #c8a4d477;background:linear-gradient(145deg,#ffadd012,#c9b8ff0c);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;color:#d5c4df;text-align:center;padding:12px}.tile:nth-child(3n+2){transform:translateY(13px)}.tile .num{font:10px Arial,sans-serif;letter-spacing:.16em}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tile .caption{position:absolute;bottom:0;left:0;right:0;padding:28px 9px 12px;background:linear-gradient(transparent,#100d20c9);font:11px Arial,sans-serif;display:none}.tile.filled .caption{display:block}.tile.filled .num{display:none}.uploadrow{text-align:center;margin-top:28px}.uploadrow input{display:none}.note{font:11px Arial,sans-serif;color:#a99bb9;line-height:1.7;margin-top:12px}
+.story{display:grid;gap:14px}.storyitem{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:start;padding:19px 20px;border:1px solid #ffffff16;border-radius:18px;background:#ffffff07}.storyitem .symbol{font-size:25px;text-align:center}.storyitem h3{font-size:19px;font-weight:400;color:#ffd8e8;margin:0 0 7px}.storyitem p{font-size:14px;color:var(--muted);line-height:1.7;margin:0}
+.reasons{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.reason{border:1px solid #ffffff17;background:#ffffff08;border-radius:17px;padding:22px;min-height:125px}.reason b{display:block;color:var(--pink);font-size:23px;font-weight:400;margin-bottom:8px}.reason span{font-size:14px;line-height:1.6;color:#ded1e4}.reason{transition:transform .35s ease,border-color .35s ease,background .35s ease;animation:softRise .7s both}.reason:hover{transform:translateY(-5px);border-color:#ffadd066;background:#ffadd012}.reason:nth-child(2n){animation-delay:.08s}.reason:nth-child(3n){animation-delay:.16s}.locked-panel{text-align:center;padding:34px 18px;border:1px solid #ffffff20;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#ffadd018,transparent 70%),#ffffff06}.lock-icon{font-size:48px;display:block;margin-bottom:14px;animation:float 4s ease-in-out infinite}.locked-panel h3{font-size:clamp(25px,5vw,38px);font-weight:400;color:#ffe3ef;margin:8px 0 12px}.locked-panel p{color:var(--muted);line-height:1.8;max-width:520px;margin:0 auto}.gallery-unlocked{display:none}.gallery-unlocked.open{display:block;animation:appear .8s ease}.love-intro{font-style:italic;color:#f5d9e8!important}.love-grid .reason{min-height:116px}@keyframes softRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.letter{font-size:clamp(16px,2vw,19px);line-height:2;color:#f5eaf1;white-space:pre-line}.sign{font-size:24px;color:var(--pink);font-style:italic;margin-top:24px}.surprise{text-align:center}.surprise button{margin-top:15px}.hidden-note{display:none;margin:24px auto 0;max-width:600px;padding:26px;border-radius:20px;background:#ffb6d411;border:1px solid #ffb6d455;color:#ffe9f3;line-height:1.9}.hidden-note.open{display:block;animation:appear .6s ease}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+footer{text-align:center;padding:60px 20px 75px;color:#a99bb9;font-size:12px;line-height:2}.heart{color:var(--pink)}.reveal{opacity:0;transform:translateY(22px);transition:.8s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}.tile:nth-child(3n+2){transform:none}.countgrid{gap:7px}.countbox{padding:15px 4px}.reasons{grid-template-columns:1fr}.nav{padding:18px}.nav a:last-child{font-size:10px}section{padding:68px 17px}.glass{border-radius:22px}}
+
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:16px}
+.tile .num,.tile .caption{position:relative;z-index:1;text-shadow:0 2px 10px #000}
+.tile .num{align-self:flex-start;background:#160d25a8;padding:5px 8px;border-radius:20px;font-size:10px;letter-spacing:1px}
+.tile .caption{display:none}
+.surprise-unlocked{display:none}
+.surprise-unlocked.open{display:block}
+.surprise-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px auto 20px}
+.surprise-photos img{width:100%;height:260px;object-fit:cover;border-radius:16px;border:1px solid #ffb6d455}
+#customMessage:empty{display:none}
+.preview-ribbon{position:fixed;z-index:9999;top:10px;left:50%;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:#ffb6d4;color:#24142e;font-size:12px;font-weight:700;box-shadow:0 5px 25px #0005}
+#pinGate{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#49305e 0,transparent 55%),#100d20;text-align:center}
+.pin-card{width:min(100%,420px);padding:34px 25px;border:1px solid #ffffff28;border-radius:25px;background:#ffffff0b;box-shadow:0 22px 80px #0006}
+.pin-card h2{font-weight:400;color:#ffe3ef;font-size:34px;margin:10px 0}.pin-card p{color:var(--muted);line-height:1.7}.pin-card input{display:block;width:100%;margin:22px 0 12px;padding:15px;border:1px solid #ffadd077;border-radius:12px;background:#160f27;color:#fff;text-align:center;font-size:22px;letter-spacing:.4em;outline:none}.pin-card button{width:100%;border:1px solid #d9a6ca88;border-radius:30px;padding:14px;background:linear-gradient(110deg,#ffadd02b,#c9b8ff2b);color:#fff;font:12px Arial,sans-serif;letter-spacing:.1em}.pin-error{min-height:22px;color:#ffb6d4!important;font-size:13px}body.pin-locked{overflow:hidden}body.pin-locked>#stars,body.pin-locked>nav,body.pin-locked>header,body.pin-locked>section,body.pin-locked>footer{visibility:hidden}
+@media(max-width:650px){.surprise-photos{grid-template-columns:1fr 1fr}.surprise-photos img{height:210px}.surprise-photos img:last-child{grid-column:1/-1;max-width:70%;justify-self:center}}
+
+</style>
+</head>
+<body class="pin-locked">
+<div id="pinGate"><div class="pin-card"><div class="eyebrow">A little universe, just for you</div><div class="moon">☾</div><h2>For Kittu</h2><p>This little corner has a tiny secret. Enter the code to step inside. ♡</p><form id="pinForm"><input id="sitePin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" aria-label="Four digit access code" autocomplete="off"><button type="submit">OPEN MY LITTLE UNIVERSE ✧</button></form><p class="pin-error" id="pinError" aria-live="polite"></p></div></div>
+<div id="stars"></div>
+<nav class="nav"><a class="brand" href="#">✦ for Kittu</a><a href="#letter">A little note ↓</a></nav>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">A tiny corner of the universe · made for Kittu</div>
+  <span class="moon">☾</span>
+  <h1>Hey,<br>Kittu.</h1>
+  <p>Out of all the stars in the sky, you will always be my favourite reason to smile. This little universe is just for you — because you make my world feel a little more beautiful.</p>
+  <a class="btn" href="#birthday">ENTER YOUR LITTLE UNIVERSE&nbsp; ✧</a>
+ </div>
+ <div class="scrollhint">SCROLL TO DISCOVER · ✦ · SCROLL TO DISCOVER</div>
+</header>
+
+<section id="countdown" class="reveal">
+ <div class="heading"><div class="eyebrow">01 · A date to celebrate</div><h2>Something lovely is coming</h2><p>Counting down to your special day — 20 January 2027.</p></div>
+ <div class="glass countwrap"><div class="eyebrow">THE BIG DAY ARRIVES IN</div><div class="countgrid">
+  <div class="countbox"><b id="days">--</b><span>DAYS</span></div><div class="countbox"><b id="hours">--</b><span>HOURS</span></div><div class="countbox"><b id="minutes">--</b><span>MINUTES</span></div><div class="countbox"><b id="seconds">--</b><span>SECONDS</span></div>
+ </div><p id="countmsg" class="note">A little more time until your day ✨</p></div>
+</section>
+
+<section id="birthday" class="reveal">
+ <div class="heading"><div class="eyebrow">02 · The celebration</div><h2>Today, the universe celebrates you</h2></div>
+ <div class="glass bigwish"><div class="cake">🎂 ✨ 🦋</div><h3>Happy Birthday, Kittu!</h3><p>You're such a beautiful part of my life, Kittu, and your smile is one of my favourite things. May this new chapter bring you soft mornings, fearless dreams, unexpected happiness, loud laughter, and a thousand little moments that make life beautiful. You deserve every bit of it. Keep being wonderfully you.</p></div>
+</section>
+
+<section id="gallerysection" class="reveal">
+ <div class="heading"><div class="eyebrow">03 · Moments we keep</div><h2>A gallery of little memories</h2><p>Forty little memories, saved here just for you. Each photo is already waiting inside this little universe. ♡</p></div>
+ <div class="glass">
+  <div class="locked-panel" id="galleryLocked">
+   <span class="lock-icon">🔒</span>
+   <div class="eyebrow">A surprise saved for your birthday</div>
+   <h3>Your memories are waiting, Kittu</h3>
+   <p>This little collection is keeping its sweetest moments safe until your birthday. Come back when the countdown ends — the photos will unlock automatically at midnight on 20 January 2027. ♡</p>
+   <p class="note" style="margin-top:16px">A few more moments of waiting, then all these memories are yours to open.</p>
+  </div>
+  <div class="gallery-unlocked" id="galleryUnlocked">
+   <div class="gallery" id="gallery" aria-label="Forty shared memories"></div>
+  </div>
+ </div>
+</section>
+
+<section id="story" class="reveal">
+ <div class="heading"><div class="eyebrow">04 · The story so far</div><h2>Little things, big memories</h2><p>Some moments don't need to be grand to mean the world.</p></div>
+ <div class="story">
+  <div class="storyitem"><div class="symbol">✧</div><div><h3>The first little moment</h3><p>A beginning that became a memory worth keeping. We'll add your real story here.</p></div></div>
+  <div class="storyitem"><div class="symbol">☁</div><div><h3>The everyday magic</h3><p>The random conversations, silly jokes, and small moments that make ordinary days brighter.</p></div></div>
+  <div class="storyitem"><div class="symbol">♡</div><div><h3>More chapters ahead</h3><p>Here's to new memories, new adventures, and all the good things still waiting to happen.</p></div></div>
+ </div>
+</section>
+
+<section id="reasons" class="reveal">
+ <div class="heading"><div class="eyebrow">05 · A few reminders</div><h2>Reasons to celebrate you</h2><p>18 little reminders, for the days you need an extra reason to smile.</p></div>
+ <div class="reasons love-grid">
+  <div class="reason"><b>01 · My favourite smile</b><span>You're my favourite reason to smile.</span></div>
+  <div class="reason"><b>02 · Everyday magic</b><span>You make my ordinary days feel special.</span></div>
+  <div class="reason"><b>03 · Your smile</b><span>If happiness had a face, I'd imagine yours.</span></div>
+  <div class="reason"><b>04 · My favourite person</b><span>You're not just someone special, you're my favourite person.</span></div>
+  <div class="reason"><b>05 · The prettiest view</b><span>Your smile is my favourite view.</span></div>
+  <div class="reason"><b>06 · My little sunshine</b><span>Life feels a little more beautiful with you in it.</span></div>
+  <div class="reason"><b>07 · Never forget</b><span>I hope you never forget how precious you are.</span></div>
+  <div class="reason"><b>08 · Sunshine days</b><span>You're my sunshine on cloudy days.</span></div>
+  <div class="reason"><b>09 · Favourite notification</b><span>My favourite notification will always be yours.</span></div>
+  <div class="reason"><b>10 · All the happiness</b><span>You deserve all the happiness this universe can offer.</span></div>
+  <div class="reason"><b>11 · My kind of perfect</b><span>I don't need a perfect world; I just love having you in mine.</span></div>
+  <div class="reason"><b>12 · A lucky crossing</b><span>Among billions of people, I'm so glad our paths crossed.</span></div>
+  <div class="reason"><b>13 · A little wish</b><span>I wish I could gift you all the happiness you bring into my life.</span></div>
+  <div class="reason"><b>14 · Keep smiling</b><span>No matter how busy life gets, I hope you always find reasons to smile.</span></div>
+  <div class="reason"><b>15 · Beautiful presence</b><span>Some people make life beautiful just by being in it. You're one of them.</span></div>
+  <div class="reason"><b>16 · Your special day</b><span>Today, the world celebrates the day my favourite person was born.</span></div>
+  <div class="reason"><b>17 · Brighter than stars</b><span>May your smile stay brighter than every star in your little universe.</span></div>
+  <div class="reason"><b>18 · A beautiful chapter</b><span>I hope this new chapter brings you endless laughter, dreams and beautiful memories.</span></div>
+ </div>
+</section>
+
+<section id="letter" class="reveal">
+ <div class="heading"><div class="eyebrow">06 · A note from the heart</div><h2>A little letter for you</h2></div>
+ <div class="glass"><div class="letter">Dear Kittu,
+
+First of all, happy birthday to the person who brings so many smiles into my days. ❤️
+
+I hope you know how special you are to me. You're a beautiful part of my life, my favourite reason to smile, and someone whose happiness genuinely matters to me. Even the simplest conversations and little moments with you can make an ordinary day feel special.
+
+I wish I could wrap up all the happiness in the world and put it in your hands. I hope this year brings you closer to every dream you hold, gives you countless reasons to laugh, and surrounds you with people who see how wonderful you are.
+
+Whenever life feels a little difficult, I hope you remember that you are precious, appreciated, and capable of so many beautiful things. Keep smiling, keep shining, and never stop being the lovely person you are.
+
+Here's to you, to your dreams, to your smile, and to all the beautiful memories still waiting for us.
+
+Happy Birthday, Kittu. You deserve the very best. ♡</div><div class="sign">With lots of love, ♡</div><div class="note">This letter is a first draft. We'll make it sound exactly like you before the big day.</div></div>
+</section>
+
+<section class="reveal" id="lastSurprise">
+ <div class="heading"><div class="eyebrow">07 · One last little surprise</div><h2>There's something hidden here</h2><p>Some surprises are better when you find them yourself.</p></div>
+ <div class="glass surprise">
+  <div id="surpriseLocked" class="locked-panel">
+   <span class="lock-icon">🔒</span>
+   <div class="eyebrow">A little surprise, saved for midnight</div>
+   <h3>Three more memories are waiting</h3>
+   <p>Your last surprise will open when your birthday begins on 20 January 2027. ♡</p>
+  </div>
+  <div id="surpriseUnlocked" class="surprise-unlocked">
+   <div style="font-size:36px">🎁</div>
+   <button class="btn" id="revealBtn">UNWRAP YOUR SURPRISE ✨</button>
+   <div class="hidden-note" id="hiddenNote">
+    <div class="surprise-photos">
+     <img src="assets/surprise/surprise-01.jpg" alt="A special memory together">
+     <img src="assets/surprise/surprise-02.png" alt="Another special memory together">
+     <img src="assets/surprise/surprise-03.jpg" alt="One more special memory together">
+    </div>
+    <p id="customMessage"></p>
+    <!-- Add your own customised message inside the customMessage paragraph before publishing. -->
+   </div>
+  </div>
+ </div>
+</section>
+<footer>Made by your bacha ♥<br><span class="eyebrow">20 · 01 · 2027</span><br><span class="note">You're my favourite reason to smile. A little universe, made with lots of love.</span></footer>
+<script>
+const gallery=document.getElementById('gallery');
+const galleryImages=["assets/gallery/01.jpg", "assets/gallery/02.jpg", "assets/gallery/03.jpg", "assets/gallery/04.jpg", "assets/gallery/05.jpg", "assets/gallery/06.jpg", "assets/gallery/07.png", "assets/gallery/08.png", "assets/gallery/09.jpg", "assets/gallery/10.jpg", "assets/gallery/11.jpg", "assets/gallery/12.jpg", "assets/gallery/13.jpg", "assets/gallery/14.jpg", "assets/gallery/15.jpg", "assets/gallery/16.jpg", "assets/gallery/17.jpg", "assets/gallery/18.jpg", "assets/gallery/19.jpg", "assets/gallery/20.jpg", "assets/gallery/21.jpg", "assets/gallery/22.jpg", "assets/gallery/23.png", "assets/gallery/24.jpg", "assets/gallery/25.jpg", "assets/gallery/26.png", "assets/gallery/27.jpg", "assets/gallery/28.jpg", "assets/gallery/29.jpg", "assets/gallery/30.jpg", "assets/gallery/31.jpg", "assets/gallery/32.png", "assets/gallery/33.jpg", "assets/gallery/34.jpg", "assets/gallery/35.jpg", "assets/gallery/36.png", "assets/gallery/37.jpg", "assets/gallery/38.jpg", "assets/gallery/39.png", "assets/gallery/40.jpg"];
+galleryImages.forEach((src,i)=>{const tile=document.createElement('div');tile.className='tile filled';tile.dataset.slot=i+1;const img=document.createElement('img');img.src=src;img.alt='Memory '+(i+1);img.loading=i<8?'eager':'lazy';tile.appendChild(img);const num=document.createElement('span');num.className='num';num.textContent='MEMORY '+String(i+1).padStart(2,'0');tile.appendChild(num);gallery.appendChild(tile)});
+const birthdayUnlock=new Date('2027-01-20T00:00:00+05:30').getTime();
+const previewMode=true;
+function updateLocks(now){
+ const unlocked=previewMode || now>=birthdayUnlock;
+ document.getElementById('galleryLocked').style.display=unlocked?'none':'block';
+ document.getElementById('galleryUnlocked').classList.toggle('open',unlocked);
+ document.getElementById('surpriseLocked').style.display=unlocked?'none':'block';
+ document.getElementById('surpriseUnlocked').classList.toggle('open',unlocked);
+}
+function tick(){const now=Date.now(),diff=birthdayUnlock-now;updateLocks(now);if(diff<=0){document.getElementById('countmsg').textContent='It is your special day, Kittu! Happy Birthday!';['days','hours','minutes','seconds'].forEach(x=>document.getElementById(x).textContent='0');return}const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);document.getElementById('days').textContent=d;document.getElementById('hours').textContent=h;document.getElementById('minutes').textContent=m;document.getElementById('seconds').textContent=s}
+document.getElementById('countdown').style.display='none';tick();
+const accessPin='2027';
+if(sessionStorage.getItem('kittu-site-access')==='yes'){document.body.classList.remove('pin-locked');document.getElementById('pinGate').style.display='none'}
+document.getElementById('pinForm').addEventListener('submit',event=>{event.preventDefault();const entered=document.getElementById('sitePin').value;if(entered===accessPin){sessionStorage.setItem('kittu-site-access','yes');document.body.classList.remove('pin-locked');document.getElementById('pinGate').style.display='none';document.getElementById('sitePin').value=''}else{document.getElementById('pinError').textContent='That code is not quite right. Try again ♡';document.getElementById('sitePin').select()}});
+document.getElementById('revealBtn').addEventListener('click',()=>{document.getElementById('hiddenNote').classList.toggle('open');document.getElementById('revealBtn').textContent=document.getElementById('hiddenNote').classList.contains('open')?'CLOSE SURPRISE':'UNWRAP YOUR SURPRISE ✨'});
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body></html>
