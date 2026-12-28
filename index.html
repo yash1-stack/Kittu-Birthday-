@@ -133,6 +133,25 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffd6e8;outline-offset:4p
 .wish-form-wrap{max-width:720px;margin:30px auto 0;padding-top:24px;border-top:1px solid #ffffff20;text-align:center}
 .wish-form-wrap h3{margin:0 0 8px;color:#ffe3ef;font-size:24px;font-weight:400;text-align:center}
 .wish-form-wrap p{max-width:560px;margin:0 auto 16px;text-align:center;color:var(--muted);font:13px/1.7 Arial,sans-serif}
+
+/* Three tiny, lightweight finishing touches */
+#shootingStars{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.shooting-star{position:absolute;width:105px;height:1px;opacity:0;background:linear-gradient(90deg,transparent,#fff8f2,#ffd1e6,transparent);filter:drop-shadow(0 0 4px #ffc6e6);transform:rotate(-28deg);animation:shoot 9s linear infinite}
+.shooting-star:nth-child(1){top:17%;left:-130px;animation-delay:1.5s}
+.shooting-star:nth-child(2){top:39%;left:-130px;width:75px;animation-delay:5.2s;animation-duration:11s}
+.shooting-star:nth-child(3){top:67%;left:-130px;width:90px;animation-delay:7.8s;animation-duration:12s}
+@keyframes shoot{0%,72%{opacity:0;transform:translate3d(0,0,0) rotate(-28deg)}75%{opacity:.9}82%{opacity:0;transform:translate3d(115vw,42vh,0) rotate(-28deg)}100%{opacity:0}}
+.future-envelope{position:relative;overflow:hidden;box-shadow:0 8px 28px #0002;transition:transform .25s,box-shadow .25s}
+.future-envelope:before{content:"✉";font-size:18px;color:#ffd4e7}
+.future-envelope:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#ffffff12 48%,transparent 70%);transform:translateX(-120%);transition:transform .55s}
+.future-envelope:hover{transform:translateY(-3px);box-shadow:0 12px 32px #d78bb52b}
+.future-envelope:hover:after{transform:translateX(120%)}
+#birthdayCelebration{position:fixed;inset:0;z-index:10990;pointer-events:none;overflow:hidden;display:none}
+body.birthday-celebrating #birthdayCelebration{display:block}
+.celebration-spark{position:absolute;left:var(--x);top:-24px;color:#ffd7e8;font-size:var(--size);text-shadow:0 0 14px #ffadd0;animation:celebrateFall var(--duration) ease-in var(--delay) both}
+@keyframes celebrateFall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0)}12%{opacity:.95}85%{opacity:.8}100%{opacity:0;transform:translate3d(var(--drift),110vh,0) rotate(260deg)}}
+@media(prefers-reduced-motion:reduce){.shooting-star,.celebration-spark{animation:none!important;display:none!important}.future-envelope:after{display:none}}
+
 </style>
 </head>
 <body class="pin-locked">
@@ -344,6 +363,7 @@ I love you Mera bcha 💗
 </section>
 
 <div id="photoLightbox" role="dialog" aria-modal="true" aria-label="Memory photo viewer"><button type="button" id="closeLightbox" aria-label="Close photo">×</button><img id="lightboxImage" alt="Selected memory"><div class="lightbox-label" id="lightboxLabel"></div></div>
+<div id="birthdayCelebration" aria-hidden="true"><span class="celebration-spark" style="--x:6%;--size:18px;--duration:5.8s;--delay:0s;--drift:22px">✦</span><span class="celebration-spark" style="--x:17%;--size:14px;--duration:6.5s;--delay:.4s;--drift:-18px">♡</span><span class="celebration-spark" style="--x:28%;--size:20px;--duration:5.5s;--delay:.8s;--drift:30px">✧</span><span class="celebration-spark" style="--x:39%;--size:15px;--duration:6.2s;--delay:.2s;--drift:-25px">✦</span><span class="celebration-spark" style="--x:50%;--size:21px;--duration:5.9s;--delay:1s;--drift:16px">♡</span><span class="celebration-spark" style="--x:61%;--size:16px;--duration:6.6s;--delay:.6s;--drift:-22px">✧</span><span class="celebration-spark" style="--x:72%;--size:19px;--duration:5.7s;--delay:1.2s;--drift:25px">✦</span><span class="celebration-spark" style="--x:83%;--size:15px;--duration:6.3s;--delay:.3s;--drift:-16px">♡</span><span class="celebration-spark" style="--x:94%;--size:20px;--duration:5.6s;--delay:.9s;--drift:20px">✧</span></div>
 <footer>Made by your bacha ♥<br><span class="eyebrow">20 · 01 · 2027</span><br><span class="note">You're my favourite reason to smile. A little universe, made with lots of love.</span></footer>
 <script>
 const gallery=document.getElementById('gallery');
@@ -351,7 +371,15 @@ const galleryImages=["assets/gallery/01.jpg", "assets/gallery/02.jpg", "assets/g
 galleryImages.forEach((src,i)=>{const tile=document.createElement('div');tile.className='tile filled';tile.dataset.slot=i+1;const img=document.createElement('img');img.src=src;img.alt='Memory '+(i+1);img.loading=i<4?'eager':'lazy';img.decoding='async';tile.appendChild(img);const num=document.createElement('span');num.className='num';num.textContent='MEMORY '+String(i+1).padStart(2,'0');tile.appendChild(num);gallery.appendChild(tile)});
 const birthdayUnlock=new Date('2027-01-20T00:00:00+05:30').getTime();
 const previewMode=true;
+let birthdayCelebrationStarted=false;
+function startBirthdayCelebration(now){
+ if(now<birthdayUnlock||birthdayCelebrationStarted)return;
+ birthdayCelebrationStarted=true;
+ document.body.classList.add('birthday-celebrating');
+ window.setTimeout(()=>document.body.classList.remove('birthday-celebrating'),7000);
+}
 function updateLocks(now){
+ startBirthdayCelebration(now);
  const unlocked=previewMode || now>=birthdayUnlock;
  document.getElementById('galleryLocked').style.display=unlocked?'none':'block';
  document.getElementById('galleryUnlocked').classList.toggle('open',unlocked);
