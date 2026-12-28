@@ -39,6 +39,37 @@ footer{text-align:center;padding:60px 20px 75px;color:#a99bb9;font-size:12px;lin
 .pin-card h2{font-weight:400;color:#ffe3ef;font-size:34px;margin:10px 0}.pin-card p{color:var(--muted);line-height:1.7}.pin-card input{display:block;width:100%;margin:22px 0 12px;padding:15px;border:1px solid #ffadd077;border-radius:12px;background:#160f27;color:#fff;text-align:center;font-size:22px;letter-spacing:.4em;outline:none}.pin-card button{width:100%;border:1px solid #d9a6ca88;border-radius:30px;padding:14px;background:linear-gradient(110deg,#ffadd02b,#c9b8ff2b);color:#fff;font:12px Arial,sans-serif;letter-spacing:.1em}.pin-error{min-height:22px;color:#ffb6d4!important;font-size:13px}body.pin-locked{overflow:hidden}body.pin-locked>#stars,body.pin-locked>nav,body.pin-locked>header,body.pin-locked>section,body.pin-locked>footer{visibility:hidden}
 @media(max-width:650px){.surprise-photos{grid-template-columns:1fr 1fr}.surprise-photos img{height:210px}.surprise-photos img:last-child{grid-column:1/-1;max-width:70%;justify-self:center}}
 
+
+/* Lightweight universe experience */
+.hero-inner{animation:heroArrive 1.1s ease both}
+.hero .eyebrow{animation:softRise .8s .12s both}
+.hero p{animation:softRise .8s .24s both}
+.hero .btn{animation:softRise .8s .36s both}
+@keyframes heroArrive{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.universe-map{position:relative;max-width:760px;margin:0 auto;min-height:300px;border:1px solid #ffffff1c;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#8b67b522,transparent 58%),#ffffff05}
+.universe-map:before,.universe-map:after{content:"";position:absolute;inset:12% 15%;border:1px solid #c9b8ff28;border-radius:50%;transform:rotate(-18deg);pointer-events:none}
+.universe-map:after{inset:22% 8%;transform:rotate(28deg)}
+.map-star{position:absolute;z-index:1;transform:translate(-50%,-50%);border:1px solid #ffadd077;border-radius:999px;padding:10px 13px;background:#21172fdc;color:#fff0f7;font:11px Arial,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 0 22px #c9b8ff22;transition:transform .2s,box-shadow .2s}
+.map-star:before{content:"✦";color:var(--pink);margin-right:7px}
+.map-star:hover,.map-star:focus-visible{transform:translate(-50%,-50%) scale(1.07);box-shadow:0 0 28px #ffadd055;outline:none}
+.map-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:34px;filter:drop-shadow(0 0 18px #ffadd099)}
+.map-caption{text-align:center;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:.08em;margin:15px 0 0}
+.map-star[data-target="birthday"]{left:50%;top:18%}.map-star[data-target="gallerysection"]{left:79%;top:42%}.map-star[data-target="story"]{left:69%;top:78%}.map-star[data-target="letter"]{left:25%;top:76%}.map-star[data-target="lastSurprise"]{left:19%;top:38%}
+.when-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.when-card{border:1px solid #ffffff20;border-radius:18px;background:linear-gradient(145deg,#ffadd012,#c9b8ff09);padding:20px;text-align:left;color:var(--ink);cursor:pointer;min-height:118px;transition:transform .2s,border-color .2s}
+.when-card:hover{transform:translateY(-3px);border-color:#ffadd077}
+.when-card b{display:block;color:var(--pink);font:12px Arial,sans-serif;letter-spacing:.08em;margin-bottom:10px}
+.when-card span{color:var(--muted);font-size:13px;line-height:1.6}
+.when-message{display:none;margin-top:12px;padding:20px;border:1px solid #c9b8ff44;border-radius:17px;background:#c9b8ff0c;color:#f5eaf1;line-height:1.8}
+.when-message.open{display:block;animation:appear .35s ease}
+.future-chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.chapter{padding:22px;border:1px solid #ffffff1b;border-radius:18px;background:#ffffff08}
+.chapter .symbol{font-size:25px}.chapter h3{font-size:18px;font-weight:400;color:var(--pink);margin:10px 0 7px}.chapter p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
+.gallery .tile{background:#21172f;border-style:solid;border-color:#ffffff20;box-shadow:0 10px 28px #0002}
+.gallery .tile img{background:#21172f}
+@media(max-width:650px){.when-grid,.future-chapters{grid-template-columns:1fr}.universe-map{min-height:330px}.map-star{font-size:10px;padding:9px 10px}.map-star[data-target="birthday"]{top:15%}.map-star[data-target="gallerysection"]{left:78%;top:40%}.map-star[data-target="story"]{left:70%;top:79%}.map-star[data-target="letter"]{left:27%;top:79%}.map-star[data-target="lastSurprise"]{left:20%;top:40%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body class="pin-locked">
@@ -66,6 +97,20 @@ footer{text-align:center;padding:60px 20px 75px;color:#a99bb9;font-size:12px;lin
 <section id="birthday" class="reveal">
  <div class="heading"><div class="eyebrow">02 · The celebration</div><h2>Today, the universe celebrates you</h2></div>
  <div class="glass bigwish"><div class="cake">🎂 ✨ 🦋</div><h3>Happy Birthday, Kittu!</h3><p>You're such a beautiful part of my life, Kittu, and your smile is one of my favourite things. May this new chapter bring you soft mornings, fearless dreams, unexpected happiness, loud laughter, and a thousand little moments that make life beautiful. You deserve every bit of it. Keep being wonderfully you.</p></div>
+</section>
+
+
+<section id="universe" class="reveal">
+ <div class="heading"><div class="eyebrow">A little map of us</div><h2>Our universe</h2><p>Every little star leads to a part of this page. Choose one and wander through a memory. ♡</p></div>
+ <div class="universe-map" aria-label="Interactive map of memories">
+  <div class="map-center" aria-hidden="true">☾</div>
+  <button class="map-star" data-target="birthday" type="button">Celebrate</button>
+  <button class="map-star" data-target="gallerysection" type="button">Memories</button>
+  <button class="map-star" data-target="story" type="button">Our story</button>
+  <button class="map-star" data-target="letter" type="button">A little note</button>
+  <button class="map-star" data-target="lastSurprise" type="button">Surprise</button>
+ </div>
+ <p class="map-caption">FIVE LITTLE STARS · FIVE PLACES TO EXPLORE</p>
 </section>
 
 <section id="gallerysection" class="reveal">
@@ -133,6 +178,17 @@ footer{text-align:center;padding:60px 20px 75px;color:#a99bb9;font-size:12px;lin
  </div>
 </section>
 
+
+<section id="openwhen" class="reveal">
+ <div class="heading"><div class="eyebrow">A few words for different days</div><h2>Open when...</h2><p>Little reminders for whichever kind of day you're having. Tap an envelope to open it. ♡</p></div>
+ <div class="when-grid">
+  <button class="when-card" type="button" data-letter="miss"><b>✉ WHEN YOU MISS ME</b><span>A little reminder that distance doesn't erase a good memory.</span></button>
+  <button class="when-card" type="button" data-letter="low"><b>✉ WHEN YOU FEEL LOW</b><span>Take things one step at a time. You don't have to solve everything today.</span></button>
+  <button class="when-card" type="button" data-letter="win"><b>✉ WHEN YOU ACHIEVE SOMETHING</b><span>Pause, feel proud, and give yourself credit for the effort it took.</span></button>
+ </div>
+ <div class="when-message" id="whenMessage" aria-live="polite"></div>
+</section>
+
 <section id="letter" class="reveal">
  <div class="heading"><div class="eyebrow">06 · A note from the heart</div><h2>A little letter for you</h2></div>
  <div class="glass"><div class="letter">Dear Kittu,
@@ -148,6 +204,16 @@ Whenever life feels a little difficult, I hope you remember that you are preciou
 Here's to you, to your dreams, to your smile, and to all the beautiful memories still waiting for us.
 
 Happy Birthday, Kittu. You deserve the very best. ♡</div><div class="sign">With lots of love, ♡</div><div class="note">This letter is a first draft. We'll make it sound exactly like you before the big day.</div></div>
+</section>
+
+
+<section id="futurechapters" class="reveal">
+ <div class="heading"><div class="eyebrow">The pages still unwritten</div><h2>Future chapters</h2><p>There is so much life ahead. Keep learning, growing and making your own dreams real. ♡</p></div>
+ <div class="future-chapters">
+  <article class="chapter"><div class="symbol">📚</div><h3>Keep learning</h3><p>Work towards your studies, stay curious and celebrate every bit of progress.</p></article>
+  <article class="chapter"><div class="symbol">🌱</div><h3>Grow independently</h3><p>Build confidence, strength and the freedom to make thoughtful choices.</p></article>
+  <article class="chapter"><div class="symbol">✨</div><h3>Make dreams happen</h3><p>Take steady steps towards a future shaped by patience, effort and kindness.</p></article>
+ </div>
 </section>
 
 <section class="reveal" id="lastSurprise">
@@ -213,5 +279,10 @@ if(sessionStorage.getItem('kittu-site-access')==='yes'){document.body.classList.
 document.getElementById('pinForm').addEventListener('submit',event=>{event.preventDefault();const entered=document.getElementById('sitePin').value;if(entered===accessPin){sessionStorage.setItem('kittu-site-access','yes');document.body.classList.remove('pin-locked');document.getElementById('pinGate').style.display='none';document.getElementById('sitePin').value=''}else{document.getElementById('pinError').textContent='That code is not quite right. Try again ♡';document.getElementById('sitePin').select()}});
 document.getElementById('revealBtn').addEventListener('click',()=>{document.getElementById('hiddenNote').classList.toggle('open');document.getElementById('revealBtn').textContent=document.getElementById('hiddenNote').classList.contains('open')?'CLOSE SURPRISE':'UNWRAP YOUR SURPRISE ✨'});
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+document.querySelectorAll('.map-star').forEach(button=>button.addEventListener('click',()=>{const target=document.getElementById(button.dataset.target);if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));
+const whenNotes={miss:'Some moments are worth keeping close. Think of a memory that makes you smile, take a breath, and remember that you are cared for. ♡',low:'You do not need to have everything figured out today. Rest if you need to, ask someone you trust for support, and take the next small step. You can do this one day at a time. ♡',win:'Look at you, making progress! I hope you take a moment to feel proud of yourself. Your effort matters, and this is worth celebrating. Keep going at your own pace. ♡'};
+document.querySelectorAll('.when-card').forEach(button=>button.addEventListener('click',()=>{const box=document.getElementById('whenMessage');const key=button.dataset.letter;const wasOpen=box.classList.contains('open')&&box.dataset.active===key;box.textContent=wasOpen?'':whenNotes[key];box.dataset.active=wasOpen?'':key;box.classList.toggle('open',!wasOpen)}));
+
 </script>
 </body></html>
