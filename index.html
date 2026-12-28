@@ -106,6 +106,23 @@ footer{text-align:center;padding:60px 20px 75px;color:#a99bb9;font-size:12px;lin
 .when-item .when-card{width:100%;flex:1}
 .when-item .when-message{margin-top:9px}
 
+
+/* Four small interactive keepsakes */
+.wish-card,.future-letter-card,.final-keepsake{max-width:760px;margin:0 auto;text-align:center}
+.wish-card p,.future-letter-card p,.final-keepsake p{color:var(--muted);line-height:1.8}
+.wish-result{min-height:58px;margin:20px auto 0;padding:17px 20px;max-width:560px;border:1px solid #ffadd044;border-radius:16px;background:#ffadd00b;color:#ffeaf3;line-height:1.8}
+.wish-result:empty{display:none}
+.constellation-star{position:absolute;z-index:2;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:#ffe6f4;box-shadow:0 0 8px 3px #ffadd0aa,0 0 22px 7px #c9b8ff55;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.constellation-star:hover,.constellation-star:focus-visible{transform:scale(1.35);outline:2px solid #fff8}
+.constellation-star[data-memory="beginning"]{left:40%;top:36%}.constellation-star[data-memory="journey"]{left:55%;top:62%}.constellation-star[data-memory="little-things"]{left:34%;top:68%}
+.constellation-note{max-width:650px;min-height:48px;margin:16px auto 0;text-align:center;color:#f5eaf1;line-height:1.8}
+.future-envelope{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:15px 22px;border:1px solid #ffadd077;border-radius:16px;background:#ffadd012;color:#fff0f7;font:12px Arial,sans-serif;letter-spacing:.08em;cursor:pointer}
+.future-letter{display:none;max-width:620px;margin:18px auto 0;padding:24px;border:1px solid #c9b8ff55;border-radius:18px;background:#c9b8ff0d;color:#f5eaf1;line-height:1.9;text-align:left}
+.future-letter.open{display:block;animation:appear .45s ease}
+.final-keepsake{padding:30px 20px;border:1px solid #ffadd044;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#ffadd018,transparent 70%),#ffffff06}
+.final-message{display:none;max-width:600px;margin:20px auto 0;padding:22px;border:1px solid #c9b8ff44;border-radius:18px;background:#c9b8ff0c;color:#ffeaf3;line-height:1.9}
+.final-message.open{display:block;animation:appear .5s ease}
+@media(max-width:650px){.constellation-star{width:15px;height:15px}.constellation-star[data-memory="beginning"]{left:42%;top:34%}.constellation-star[data-memory="journey"]{left:57%;top:63%}.constellation-star[data-memory="little-things"]{left:33%;top:67%}}
 </style>
 </head>
 <body class="pin-locked">
@@ -145,8 +162,17 @@ footer{text-align:center;padding:60px 20px 75px;color:#a99bb9;font-size:12px;lin
   <button class="map-star" data-target="story" type="button">Our story</button>
   <button class="map-star" data-target="letter" type="button">A little note</button>
   <button class="map-star" data-target="lastSurprise" type="button">Surprise</button>
+  <button class="constellation-star" data-memory="beginning" type="button" aria-label="A star for the beginning" title="The beginning"></button>
+  <button class="constellation-star" data-memory="journey" type="button" aria-label="A star for the journey" title="The journey"></button>
+  <button class="constellation-star" data-memory="little-things" type="button" aria-label="A star for little things" title="Little things"></button>
  </div>
- <p class="map-caption">FIVE LITTLE STARS · FIVE PLACES TO EXPLORE</p>
+ <p class="map-caption">FIVE LITTLE STARS · THREE HIDDEN MEMORY STARS</p>
+ <p class="constellation-note" id="constellationNote" aria-live="polite">Tap one of the tiny glowing stars to uncover a little thought. ♡</p>
+</section>
+
+<section id="makeawish" class="reveal">
+ <div class="heading"><div class="eyebrow">A tiny moment just for you</div><h2>Make a wish ✨</h2><p>Tap the button and let the universe send you a little reminder.</p></div>
+ <div class="glass wish-card"><div class="cake">🌙 ✦ 🌷</div><button class="btn" id="wishButton" type="button">MAKE A LITTLE WISH</button><p class="wish-result" id="wishResult" aria-live="polite"></p></div>
 </section>
 
 <section id="gallerysection" class="reveal">
@@ -242,6 +268,11 @@ Happy Birthday, Kittu. You deserve the very best. ♡</div><div class="sign">Wit
 </section>
 
 
+<section id="futureletter" class="reveal">
+ <div class="heading"><div class="eyebrow">A note from today, for someday</div><h2>For our future selves</h2><p>A little envelope to open whenever you feel like looking ahead. ♡</p></div>
+ <div class="glass future-letter-card"><div style="font-size:38px">💌</div><button class="future-envelope" id="futureLetterButton" type="button" aria-expanded="false">OPEN THE SEALED LETTER ✧</button><div class="future-letter" id="futureLetter" aria-live="polite">Dear future us,<br><br>I hope we kept learning, growing and becoming people we are proud of. I hope we stayed patient with our dreams, found reasons to laugh, and never stopped appreciating the little moments along the way.<br><br>Whatever life looks like when you read this, remember how much can change when you keep taking kind, steady steps. Keep choosing honesty, respect, courage and happiness. ♡<br><br>With love, from the past.</div></div>
+</section>
+
 <section id="futurechapters" class="reveal">
  <div class="heading"><div class="eyebrow">The pages still unwritten</div><h2>Future chapters</h2><p>There is so much life ahead. Keep learning, growing and making your own dreams real. ♡</p></div>
  <div class="future-chapters">
@@ -293,6 +324,11 @@ I love you Mera bcha 💗
   </div>
  </div>
 </section>
+<section id="last-keepsake" class="reveal">
+ <div class="heading"><div class="eyebrow">You reached the last page</div><h2>One last little thing</h2><p>When you've explored everything, there's one more note waiting here. ♡</p></div>
+ <div class="final-keepsake"><div style="font-size:34px">⭐</div><button class="btn" id="finalRevealButton" type="button" aria-expanded="false">I EXPLORED EVERYTHING</button><div class="final-message" id="finalMessage" aria-live="polite">And that's the end of this little universe — but not the end of all the lovely moments still waiting to happen. Thank you for being part of so many memories. Keep smiling, keep dreaming, and always remember how much good you deserve. ♡</div></div>
+</section>
+
 <div id="photoLightbox" role="dialog" aria-modal="true" aria-label="Memory photo viewer"><button type="button" id="closeLightbox" aria-label="Close photo">×</button><img id="lightboxImage" alt="Selected memory"><div class="lightbox-label" id="lightboxLabel"></div></div>
 <footer>Made by your bacha ♥<br><span class="eyebrow">20 · 01 · 2027</span><br><span class="note">You're my favourite reason to smile. A little universe, made with lots of love.</span></footer>
 <script>
@@ -317,6 +353,15 @@ document.getElementById('revealBtn').addEventListener('click',()=>{document.getE
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
 document.querySelectorAll('.map-star').forEach(button=>button.addEventListener('click',()=>{const target=document.getElementById(button.dataset.target);if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));
+const constellationNotes={beginning:'Every story has a beginning. Ours is made of two little first memories that became something worth remembering. ♡',journey:'One place, one conversation and one new chapter at a time — the journey is made of all the moments in between. ♡','little-things':'Sometimes the smallest moments stay with us the longest. Keep noticing the little things that make an ordinary day feel special. ♡'};
+document.querySelectorAll('.constellation-star').forEach(star=>star.addEventListener('click',()=>{document.getElementById('constellationNote').textContent=constellationNotes[star.dataset.memory]}));
+const wishes=['May you always find a reason to smile, even on an ordinary day. ♡','May your hard work take you closer to the dreams you care about. ✨','May this year bring kind people, peaceful moments and happy surprises. 🌷','May you keep discovering how capable and wonderful you are. 💗','May every new chapter bring learning, courage and laughter. 🌙','May you always make time for the little things that make you happy. 🦋','May your dreams feel possible and your next steps feel clear. ⭐','May happiness find you in the most unexpected little moments. ♡'];
+let lastWish=-1;
+document.getElementById('wishButton').addEventListener('click',()=>{let next=Math.floor(Math.random()*wishes.length);if(wishes.length>1&&next===lastWish)next=(next+1)%wishes.length;lastWish=next;document.getElementById('wishResult').textContent=wishes[next]});
+const futureLetterButton=document.getElementById('futureLetterButton');
+futureLetterButton.addEventListener('click',()=>{const box=document.getElementById('futureLetter');const opening=!box.classList.contains('open');box.classList.toggle('open',opening);futureLetterButton.setAttribute('aria-expanded',String(opening));futureLetterButton.textContent=opening?'CLOSE THE LETTER':'OPEN THE SEALED LETTER ✧'});
+const finalRevealButton=document.getElementById('finalRevealButton');
+finalRevealButton.addEventListener('click',()=>{const box=document.getElementById('finalMessage');const opening=!box.classList.contains('open');box.classList.toggle('open',opening);finalRevealButton.setAttribute('aria-expanded',String(opening));finalRevealButton.textContent=opening?'CLOSE THE LAST NOTE':'I EXPLORED EVERYTHING'});
 const whenNotes={miss:'Some moments are worth keeping close. Think of a memory that makes you smile, take a breath, and remember that you are cared for. ♡',low:'You do not need to have everything figured out today. Rest if you need to, ask someone you trust for support, and take the next small step. You can do this one day at a time. ♡',win:'Look at you, making progress! I hope you take a moment to feel proud of yourself. Your effort matters, and this is worth celebrating. Keep going at your own pace. ♡'};
 document.querySelectorAll('.when-item').forEach(item=>{const button=item.querySelector('.when-card');const box=item.querySelector('.when-message');button.addEventListener('click',()=>{const opening=!box.classList.contains('open');box.textContent=opening?whenNotes[button.dataset.letter]:'';box.classList.toggle('open',opening);button.setAttribute('aria-expanded',String(opening))})});
 
