@@ -114,7 +114,11 @@ footer{text-align:center;padding:60px 20px 75px;color:#a99bb9;font-size:12px;lin
 .wish-result:empty{display:none}
 .constellation-star{position:absolute;z-index:2;width:18px;height:18px;padding:0;border:0;border-radius:50%;background:#ffe6f4;box-shadow:0 0 8px 3px #ffadd0aa,0 0 22px 7px #c9b8ff55;cursor:pointer;transition:transform .2s,box-shadow .2s}
 .constellation-star:hover,.constellation-star:focus-visible{transform:scale(1.35);outline:2px solid #fff8}
-.constellation-star[data-memory="beginning"]{left:40%;top:36%}.constellation-star[data-memory="journey"]{left:55%;top:62%}.constellation-star[data-memory="little-things"]{left:34%;top:68%}
+.constellation-star[data-memory="beginning"]{left:40%;top:36%}.constellation-star[data-memory="journey"]{left:55%;top:62%}.constellation-star[data-memory="little-things"]{left:34%;top:68%}.constellation-star[data-memory="secret"]{left:67%;top:31%}
+.birthday-morning-note{display:none;max-width:760px;margin:18px auto 0;padding:25px 28px;text-align:center;border:1px solid #ffadd055;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#ffadd01c,transparent 72%),#ffffff07;box-shadow:0 14px 45px #0002}
+.birthday-morning-note.open{display:block;animation:appear .8s ease}
+.birthday-morning-note h3{font-size:clamp(25px,4vw,36px);font-weight:400;color:#ffe3ef;margin:10px 0}
+.birthday-morning-note p{max-width:590px;margin:0 auto;color:var(--muted);line-height:1.9;font-size:15px}
 .constellation-note{max-width:650px;min-height:48px;margin:16px auto 0;text-align:center;color:#f5eaf1;line-height:1.8}
 .future-envelope{display:inline-flex;align-items:center;gap:10px;margin-top:12px;padding:15px 22px;border:1px solid #ffadd077;border-radius:16px;background:#ffadd012;color:#fff0f7;font:12px Arial,sans-serif;letter-spacing:.08em;cursor:pointer}
 .future-letter{display:none;max-width:620px;margin:18px auto 0;padding:24px;border:1px solid #c9b8ff55;border-radius:18px;background:#c9b8ff0d;color:#f5eaf1;line-height:1.9;text-align:left}
@@ -122,7 +126,7 @@ footer{text-align:center;padding:60px 20px 75px;color:#a99bb9;font-size:12px;lin
 .final-keepsake{padding:30px 20px;border:1px solid #ffadd044;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#ffadd018,transparent 70%),#ffffff06}
 .final-message{display:none;max-width:600px;margin:20px auto 0;padding:22px;border:1px solid #c9b8ff44;border-radius:18px;background:#c9b8ff0c;color:#ffeaf3;line-height:1.9}
 .final-message.open{display:block;animation:appear .5s ease}
-@media(max-width:650px){.constellation-star{width:15px;height:15px}.constellation-star[data-memory="beginning"]{left:42%;top:34%}.constellation-star[data-memory="journey"]{left:57%;top:63%}.constellation-star[data-memory="little-things"]{left:33%;top:67%}}
+@media(max-width:650px){.constellation-star{width:15px;height:15px}.constellation-star[data-memory="beginning"]{left:42%;top:34%}.constellation-star[data-memory="journey"]{left:57%;top:63%}.constellation-star[data-memory="little-things"]{left:33%;top:67%}.constellation-star[data-memory="secret"]{left:68%;top:29%}}
 
 /* Clear, consistent cues for interactive elements */
 .btn::after{content:"  ↗";color:#ffd6e8;font-size:13px}
@@ -180,6 +184,7 @@ body.birthday-celebrating #birthdayCelebration{display:block}
 <section id="birthday" class="reveal">
  <div class="heading"><div class="eyebrow">02 · The celebration</div><h2>Today, the universe celebrates you</h2></div>
  <div class="glass bigwish"><div class="cake">🎂 ✨ 🦋</div><h3>Happy Birthday, Kittu!</h3><p>You're such a beautiful part of my life, Kittu, and your smile is one of my favourite things. May this new chapter bring you soft mornings, fearless dreams, unexpected happiness, loud laughter, and a thousand little moments that make life beautiful. You deserve every bit of it. Keep being wonderfully you.</p></div>
+ <div class="birthday-morning-note" id="birthdayMorningNote" aria-live="polite"><div class="eyebrow">A little note for your birthday morning</div><h3>When the day begins…</h3><p>I hope you wake up feeling loved, peaceful and excited for everything this new year of life has waiting for you. Keep smiling, Kittu. The world is brighter with you in it. ♡</p></div>
 </section>
 
 
@@ -195,8 +200,9 @@ body.birthday-celebrating #birthdayCelebration{display:block}
   <button class="constellation-star" data-memory="beginning" type="button" aria-label="A star for the beginning" title="The beginning"></button>
   <button class="constellation-star" data-memory="journey" type="button" aria-label="A star for the journey" title="The journey"></button>
   <button class="constellation-star" data-memory="little-things" type="button" aria-label="A star for little things" title="Little things"></button>
+  <button class="constellation-star" data-memory="secret" type="button" aria-label="A hidden little message" title="A little secret"></button>
  </div>
- <p class="map-caption">FIVE LITTLE STARS · THREE HIDDEN MEMORY STARS</p>
+ <p class="map-caption">FIVE LITTLE STARS · FOUR HIDDEN MEMORY STARS</p>
  <p class="constellation-note" id="constellationNote" aria-live="polite">Tap one of the tiny glowing stars to uncover a little thought. ♡</p>
 </section>
 
@@ -381,6 +387,7 @@ function startBirthdayCelebration(now){
 }
 function updateLocks(now){
  startBirthdayCelebration(now);
+ document.getElementById('birthdayMorningNote').classList.toggle('open',now>=birthdayUnlock);
  const unlocked=previewMode || now>=birthdayUnlock;
  document.getElementById('galleryLocked').style.display=unlocked?'none':'block';
  document.getElementById('galleryUnlocked').classList.toggle('open',unlocked);
@@ -396,7 +403,7 @@ document.getElementById('revealBtn').addEventListener('click',()=>{document.getE
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
 
 document.querySelectorAll('.map-star').forEach(button=>button.addEventListener('click',()=>{const target=document.getElementById(button.dataset.target);if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));
-const constellationNotes={beginning:'Every story has a beginning. Ours is made of two little first memories that became something worth remembering. ♡',journey:'One place, one conversation and one new chapter at a time — the journey is made of all the moments in between. ♡','little-things':'Sometimes the smallest moments stay with us the longest. Keep noticing the little things that make an ordinary day feel special. ♡'};
+const constellationNotes={beginning:'Every story has a beginning. Ours is made of two little first memories that became something worth remembering. ♡',journey:'One place, one conversation and one new chapter at a time — the journey is made of all the moments in between. ♡','little-things':'Sometimes the smallest moments stay with us the longest. Keep noticing the little things that make an ordinary day feel special. ♡',secret:'A little secret from this universe: even the smallest moments with you can become someone’s favourite memories. ♡'};
 document.querySelectorAll('.constellation-star').forEach(star=>star.addEventListener('click',()=>{document.getElementById('constellationNote').textContent=constellationNotes[star.dataset.memory]}));
 const wishes=['May you always find a reason to smile, even on an ordinary day. ♡','May your hard work take you closer to the dreams you care about. ✨','May this year bring kind people, peaceful moments and happy surprises. 🌷','May you keep discovering how capable and wonderful you are. 💗','May every new chapter bring learning, courage and laughter. 🌙','May you always make time for the little things that make you happy. 🦋','May your dreams feel possible and your next steps feel clear. ⭐','May happiness find you in the most unexpected little moments. ♡'];
 let lastWish=-1;
