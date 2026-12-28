@@ -70,6 +70,36 @@ footer{text-align:center;padding:60px 20px 75px;color:#a99bb9;font-size:12px;lin
 @media(max-width:650px){.when-grid,.future-chapters{grid-template-columns:1fr}.universe-map{min-height:330px}.map-star{font-size:10px;padding:9px 10px}.map-star[data-target="birthday"]{top:15%}.map-star[data-target="gallerysection"]{left:78%;top:40%}.map-star[data-target="story"]{left:70%;top:79%}.map-star[data-target="letter"]{left:27%;top:79%}.map-star[data-target="lastSurprise"]{left:20%;top:40%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* Balanced polish: scrapbook warmth + gentle motion */
+.bigwish{position:relative;overflow:hidden}
+.bigwish:before,.bigwish:after{content:"✦";position:absolute;color:#ffadd077;font-size:20px;animation:float 5s ease-in-out infinite}
+.bigwish:before{top:22px;left:7%}.bigwish:after{right:8%;bottom:22px;animation-delay:1.2s}
+.gallery{gap:17px;align-items:start;padding:7px 3px 14px}
+.gallery .tile{aspect-ratio:4/5;background:#f5e8ee;border:7px solid #f5e8ee;border-bottom-width:27px;border-radius:4px;box-shadow:0 9px 24px #0005;transform:rotate(-1.4deg);transition:transform .25s ease,box-shadow .25s ease;cursor:zoom-in}
+.gallery .tile:nth-child(4n+2){transform:translateY(13px) rotate(1.5deg)}
+.gallery .tile:nth-child(4n+3){transform:rotate(1deg)}
+.gallery .tile:nth-child(4n){transform:translateY(9px) rotate(-1.8deg)}
+.gallery .tile:hover{z-index:2;transform:translateY(-5px) rotate(0) scale(1.025);box-shadow:0 17px 34px #0007}
+.gallery .tile img{background:#21172f;border-radius:0}
+.gallery .tile .num{top:5px;left:5px;position:absolute;background:#21172fc9}
+.when-card{position:relative;padding-top:29px;overflow:hidden}
+.when-card:before{content:"✉";display:block;font-size:27px;color:var(--pink);margin:0 0 13px;transition:transform .3s}
+.when-card:hover:before{transform:translateY(-3px) rotate(-7deg)}
+.when-card:after{content:"TAP TO OPEN";display:block;margin-top:15px;color:#bca9cb;font:9px Arial,sans-serif;letter-spacing:.18em}
+.when-message{position:relative;padding:25px 24px 25px 58px}
+.when-message:before{content:"♡";position:absolute;left:20px;top:18px;color:var(--pink);font-size:23px}
+.p-dates{position:relative;max-width:720px;margin:24px auto 0;gap:12px}
+.p-date{box-shadow:0 0 18px #ff526f12;transition:transform .2s,box-shadow .2s}
+.p-date:hover{transform:translateY(-3px);box-shadow:0 0 22px #ff526f35}
+#photoLightbox{position:fixed;inset:0;z-index:11000;display:none;align-items:center;justify-content:center;padding:22px;background:#090611ed;backdrop-filter:blur(10px)}
+#photoLightbox.open{display:flex;animation:appear .2s ease}
+#photoLightbox img{display:block;max-width:min(92vw,900px);max-height:82svh;object-fit:contain;border:8px solid #f5e8ee;border-bottom-width:30px;box-shadow:0 22px 70px #0009}
+#photoLightbox button{position:absolute;top:18px;right:20px;border:1px solid #ffffff55;border-radius:50%;width:42px;height:42px;background:#ffffff18;color:white;font-size:23px;cursor:pointer}
+#photoLightbox .lightbox-label{position:absolute;bottom:18px;color:#e8d9ef;font:10px Arial,sans-serif;letter-spacing:.2em}
+@media(max-width:700px){.gallery{gap:13px}.gallery .tile{border-width:5px;border-bottom-width:22px}.gallery .tile:nth-child(4n+2){transform:translateY(8px) rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){.gallery .tile,.p-date,.when-card:before{transition:none}}
+
 </style>
 </head>
 <body class="pin-locked">
@@ -258,6 +288,7 @@ I love you Mera bcha 💗
   </div>
  </div>
 </section>
+<div id="photoLightbox" role="dialog" aria-modal="true" aria-label="Memory photo viewer"><button type="button" id="closeLightbox" aria-label="Close photo">×</button><img id="lightboxImage" alt="Selected memory"><div class="lightbox-label" id="lightboxLabel"></div></div>
 <footer>Made by your bacha ♥<br><span class="eyebrow">20 · 01 · 2027</span><br><span class="note">You're my favourite reason to smile. A little universe, made with lots of love.</span></footer>
 <script>
 const gallery=document.getElementById('gallery');
@@ -283,6 +314,16 @@ const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersect
 document.querySelectorAll('.map-star').forEach(button=>button.addEventListener('click',()=>{const target=document.getElementById(button.dataset.target);if(target)target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}));
 const whenNotes={miss:'Some moments are worth keeping close. Think of a memory that makes you smile, take a breath, and remember that you are cared for. ♡',low:'You do not need to have everything figured out today. Rest if you need to, ask someone you trust for support, and take the next small step. You can do this one day at a time. ♡',win:'Look at you, making progress! I hope you take a moment to feel proud of yourself. Your effort matters, and this is worth celebrating. Keep going at your own pace. ♡'};
 document.querySelectorAll('.when-card').forEach(button=>button.addEventListener('click',()=>{const box=document.getElementById('whenMessage');const key=button.dataset.letter;const wasOpen=box.classList.contains('open')&&box.dataset.active===key;box.textContent=wasOpen?'':whenNotes[key];box.dataset.active=wasOpen?'':key;box.classList.toggle('open',!wasOpen)}));
+
+
+const lightbox=document.getElementById('photoLightbox');
+const lightboxImage=document.getElementById('lightboxImage');
+const lightboxLabel=document.getElementById('lightboxLabel');
+function closePhoto(){lightbox.classList.remove('open');lightboxImage.removeAttribute('src');document.body.style.overflow=''}
+gallery.addEventListener('click',event=>{const tile=event.target.closest('.tile');if(!tile)return;const img=tile.querySelector('img');if(!img)return;lightboxImage.src=img.src;lightboxImage.alt=img.alt;lightboxLabel.textContent='MEMORY '+String(Number(tile.dataset.slot)||0).padStart(2,'0');lightbox.classList.add('open');document.body.style.overflow='hidden';document.getElementById('closeLightbox').focus()});
+document.getElementById('closeLightbox').addEventListener('click',closePhoto);
+lightbox.addEventListener('click',event=>{if(event.target===lightbox)closePhoto()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&lightbox.classList.contains('open'))closePhoto()});
 
 </script>
 </body></html>
