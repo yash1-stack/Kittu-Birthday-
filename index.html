@@ -171,8 +171,9 @@ body.birthday-celebrating #birthdayCelebration{display:block}
 .candle{position:relative;width:9px;height:43px;border-radius:3px;background:repeating-linear-gradient(135deg,#fff0f5 0 5px,#dca8ff 5px 9px);box-shadow:0 0 0 1px #b879a0}
  .candle i{position:absolute;left:50%;top:-15px;width:10px;height:15px;transform:translateX(-50%);border-radius:70% 30% 65% 35%;background:radial-gradient(ellipse at 55% 65%,#fff8b5 0 22%,#ffb54e 48%,#ff6d88 75%);box-shadow:0 0 13px 4px #ffb45b99;animation:candleFlicker 1.25s ease-in-out infinite alternate;transition:opacity .55s ease,transform .55s ease,filter .55s ease}
 @keyframes candleFlicker{from{transform:translateX(-50%) rotate(-5deg) scale(.92)}to{transform:translateX(-50%) rotate(5deg) scale(1.08)}}
-.birthday-cake.blown .candle i{display:none}.birthday-cake.blown{animation:cakeCelebrate .55s ease}
-@keyframes cakeCelebrate{50%{transform:translateY(-5px) scale(1.025)}}
+@keyframes cakeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.birthday-cake.blown .candle i{opacity:0;transform:translateX(-50%) translateY(-8px) scale(.25);filter:blur(3px)}.birthday-cake.blown{animation:cakeCelebrate .8s cubic-bezier(.22,.61,.36,1)}
+@keyframes cakeCelebrate{0%{transform:translateY(0)}45%{transform:translateY(-9px)}100%{transform:translateY(0)}}
 .cake-sparkle{position:absolute;color:#ffe2a8;text-shadow:0 0 12px #ffd98c;font-size:20px}.cake-sparkle-one{left:4px;top:65px}.cake-sparkle-two{right:0;top:104px}
 .cake-wish-button{margin:0 auto 4px;transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease,background .35s ease}.cake-wish-button:active{transform:scale(.97)}.cake-wish-note{min-height:25px;color:#ffe4ef;font:12px Arial,sans-serif;letter-spacing:.04em}
 @media(max-width:420px){.birthday-cake{transform:scale(.92);margin-bottom:8px}.birthday-cake.blown{animation:cakeCelebrate .55s ease}}
