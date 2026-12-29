@@ -183,6 +183,17 @@ body.birthday-celebrating #birthdayCelebration{display:block}
 
  .cake-confetti{position:absolute;z-index:8;top:45px;color:#ffd9eb;font-size:15px;pointer-events:none;animation:cakeConfettiFall 1.45s cubic-bezier(.16,.7,.3,1) forwards;text-shadow:0 0 9px #ffadd0;will-change:transform,opacity}
 @keyframes cakeConfettiFall{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate3d(0,var(--fall),0) rotate(var(--spin));opacity:0}}
+
+/* Little museum, monthly wishes, photo stories and printable keepsake */
+.memory-story{display:none;position:fixed;inset:0;z-index:11010;align-items:center;justify-content:center;padding:22px;background:#090611ed;backdrop-filter:blur(9px)}
+.memory-story.open{display:flex;animation:appear .2s ease}
+.memory-story-card{width:min(100%,480px);padding:30px;border:1px solid #ffadd055;border-radius:22px;background:linear-gradient(145deg,#291d38,#151020);text-align:center;box-shadow:0 22px 70px #0009}
+.memory-story-card h3{font-weight:400;color:#ffe3ef;font-size:27px;margin:10px 0}.memory-story-card p{color:var(--muted);line-height:1.8}.memory-story-card button{margin-top:10px}
+.museum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.museum-item{padding:20px;border:1px solid #ffffff1c;border-radius:17px;background:#ffffff08}.museum-item b{display:block;color:var(--pink);font-weight:400;font-size:18px;margin:8px 0}.museum-item span{font-size:24px}.museum-item p{margin:0;color:var(--muted);font:12px/1.7 Arial,sans-serif}
+.month-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.month-card{min-height:115px;padding:15px 10px;border:1px solid #ffffff20;border-radius:16px;background:#ffffff08;color:var(--ink);cursor:pointer;text-align:center;transition:transform .2s,border-color .2s}.month-card:hover{transform:translateY(-3px);border-color:#ffadd077}.month-card b{display:block;color:var(--pink);font:11px Arial,sans-serif;letter-spacing:.1em;margin-bottom:9px}.month-card span{font-size:12px;color:var(--muted);line-height:1.5}.month-card:disabled{opacity:.48;cursor:not-allowed;transform:none}.month-wish{display:none;max-width:620px;margin:18px auto 0;padding:22px;border:1px solid #ffadd044;border-radius:17px;background:#ffadd00b;text-align:center;color:#ffeaf3;line-height:1.9}.month-wish.open{display:block;animation:appear .35s ease}
+.print-card{display:none;max-width:720px;margin:0 auto;padding:42px;border:2px solid #d9a6ca;border-radius:20px;background:#fff8fc;color:#38243e;text-align:center;font-family:Georgia,serif}.print-card h2{font-weight:400;color:#a34c79;font-size:42px}.print-card p{line-height:1.9}.print-card .print-stars{font-size:28px;color:#b56c9a;letter-spacing:.3em}
+@media(max-width:650px){.museum-grid{grid-template-columns:1fr 1fr}.month-grid{grid-template-columns:repeat(2,1fr)}}
+@media print{body.printing>*:not(#birthdayPrintCard){display:none!important}body.printing{background:#fff!important;color:#38243e!important}body.printing #birthdayPrintCard{display:block!important;position:static!important;margin:20px auto!important;box-shadow:none!important}}
 </style>
 </head>
 <body class="pin-locked">
@@ -343,7 +354,14 @@ Happy Birthday, Kittu. You deserve the very best. ♡</div><div class="sign">Wit
 </section>
 
 
-<section id="futureletter" class="reveal">
+
+<section id="twelve-wishes" class="reveal">
+ <div class="heading"><div class="eyebrow">A wish for every month</div><h2>12 months, 12 wishes</h2><p>A new little wish opens on the 20th of each month, starting January 2027. ♡</p></div>
+ <div class="glass"><div class="month-grid" id="monthGrid">
+  <button class="month-card" data-month="0"><b>JANUARY</b><span>One little wish awaits</span></button><button class="month-card" data-month="1"><b>FEBRUARY</b><span>One little wish awaits</span></button><button class="month-card" data-month="2"><b>MARCH</b><span>One little wish awaits</span></button><button class="month-card" data-month="3"><b>APRIL</b><span>One little wish awaits</span></button><button class="month-card" data-month="4"><b>MAY</b><span>One little wish awaits</span></button><button class="month-card" data-month="5"><b>JUNE</b><span>One little wish awaits</span></button><button class="month-card" data-month="6"><b>JULY</b><span>One little wish awaits</span></button><button class="month-card" data-month="7"><b>AUGUST</b><span>One little wish awaits</span></button><button class="month-card" data-month="8"><b>SEPTEMBER</b><span>One little wish awaits</span></button><button class="month-card" data-month="9"><b>OCTOBER</b><span>One little wish awaits</span></button><button class="month-card" data-month="10"><b>NOVEMBER</b><span>One little wish awaits</span></button><button class="month-card" data-month="11"><b>DECEMBER</b><span>One little wish awaits</span></button>
+ </div><div class="month-wish" id="monthWish" aria-live="polite"></div></div>
+</section>
+\n<section id="futureletter" class="reveal">
  <div class="heading"><div class="eyebrow">A note from today, for someday</div><h2>For our future selves</h2><p>A little envelope to open whenever you feel like looking ahead. ♡</p></div>
  <div class="glass future-letter-card"><div style="font-size:38px">💌</div><button class="future-envelope" id="futureLetterButton" type="button" aria-expanded="false">OPEN THE SEALED LETTER ✧</button><div class="future-letter" id="futureLetter" aria-live="polite">Dear future us,<br><br>I hope we kept learning, growing and becoming people we are proud of. I hope we stayed patient with our dreams, found reasons to laugh, and never stopped appreciating the little moments along the way.<br><br>Whatever life looks like when you read this, remember how much can change when you keep taking kind, steady steps. Keep choosing honesty, respect, courage and happiness. ♡<br><br>With love, from the past.</div></div>
 </section>
@@ -357,7 +375,13 @@ Happy Birthday, Kittu. You deserve the very best. ♡</div><div class="sign">Wit
  </div>
 </section>
 
-<section class="reveal" id="lastSurprise">
+
+<section id="birthday-keepsake" class="reveal">
+ <div class="heading"><div class="eyebrow">Keep a little piece of this day</div><h2>A birthday keepsake</h2><p>A simple birthday card you can save as a PDF or print. ♡</p></div>
+ <div class="glass" style="text-align:center"><button class="btn" id="printKeepsake" type="button">SAVE / PRINT BIRTHDAY CARD ✧</button><p class="note">Choose “Save as PDF” in the print window to keep a digital copy.</p></div>
+</section>
+<div id="birthdayPrintCard" class="print-card"><div class="print-stars">✦ ♡ ✦</div><h2>Happy Birthday, Kittu</h2><p>May your year be filled with kind people, peaceful moments, new adventures and every bit of happiness you deserve.</p><p>Keep learning, keep dreaming, and never forget how precious your smile is.</p><div class="print-stars">♡ ✧ ♡</div><p>With lots of love,<br><strong>Your bacha</strong></p><p>20 · 01 · 2027</p></div>
+\n<section class="reveal" id="lastSurprise">
  <div class="heading"><div class="eyebrow">07 · One last little surprise</div><h2>There's something hidden here</h2><p>Some surprises are better when you find them yourself.</p></div>
  <div class="glass surprise">
   <div id="surpriseLocked" class="locked-panel">
@@ -404,7 +428,9 @@ I love you Mera bcha 💗
  <div class="final-keepsake" id="finalKeepsake"><div class="final-star" id="finalStar" aria-hidden="true">✦</div><div class="eyebrow">A little something, saved just for you</div><button class="btn" id="finalRevealButton" type="button" aria-expanded="false">OPEN YOUR LAST SURPRISE ✨</button><div class="final-message" id="finalMessage" aria-live="polite">And that's the end of this little universe — but not the end of all the lovely moments still waiting to happen. Thank you for being part of so many memories. Keep smiling, keep dreaming, and always remember how much good you deserve. ♡<br><br>One last thing: no matter how many pages this little universe has, the best memories are still the ones waiting to be made. ♡</div></div>
 </section>
 
-<div id="photoLightbox" role="dialog" aria-modal="true" aria-label="Memory photo viewer"><button type="button" id="closeLightbox" aria-label="Close photo">×</button><img id="lightboxImage" alt="Selected memory"><div class="lightbox-label" id="lightboxLabel"></div></div>
+
+<div class="memory-story" id="memoryStory" role="dialog" aria-modal="true" aria-label="Story behind this photo"><div class="memory-story-card"><div class="eyebrow">A little memory, kept close</div><h3 id="memoryStoryTitle">A favourite photo</h3><p id="memoryStoryText"></p><button class="btn" id="closeMemoryStory" type="button">CLOSE ✧</button></div></div>
+\n<div id="photoLightbox" role="dialog" aria-modal="true" aria-label="Memory photo viewer"><button type="button" id="closeLightbox" aria-label="Close photo">×</button><img id="lightboxImage" alt="Selected memory"><div class="lightbox-label" id="lightboxLabel"></div></div>
 <div id="birthdayCelebration" aria-hidden="true"><span class="celebration-spark" style="--x:6%;--size:18px;--duration:5.8s;--delay:0s;--drift:22px">✦</span><span class="celebration-spark" style="--x:17%;--size:14px;--duration:6.5s;--delay:.4s;--drift:-18px">♡</span><span class="celebration-spark" style="--x:28%;--size:20px;--duration:5.5s;--delay:.8s;--drift:30px">✧</span><span class="celebration-spark" style="--x:39%;--size:15px;--duration:6.2s;--delay:.2s;--drift:-25px">✦</span><span class="celebration-spark" style="--x:50%;--size:21px;--duration:5.9s;--delay:1s;--drift:16px">♡</span><span class="celebration-spark" style="--x:61%;--size:16px;--duration:6.6s;--delay:.6s;--drift:-22px">✧</span><span class="celebration-spark" style="--x:72%;--size:19px;--duration:5.7s;--delay:1.2s;--drift:25px">✦</span><span class="celebration-spark" style="--x:83%;--size:15px;--duration:6.3s;--delay:.3s;--drift:-16px">♡</span><span class="celebration-spark" style="--x:94%;--size:20px;--duration:5.6s;--delay:.9s;--drift:20px">✧</span></div>
 <footer>Made by your bacha ♥<br><span class="eyebrow">20 · 01 · 2027</span><br><span class="note">You're my favourite reason to smile. A little universe, made with lots of love.</span></footer>
 <script>
@@ -456,7 +482,18 @@ const whenNotes={miss:'Some moments are worth keeping close. Think of a memory t
 document.querySelectorAll('.when-item').forEach(item=>{const button=item.querySelector('.when-card');const box=item.querySelector('.when-message');button.addEventListener('click',()=>{const opening=!box.classList.contains('open');box.textContent=opening?whenNotes[button.dataset.letter]:'';box.classList.toggle('open',opening);button.setAttribute('aria-expanded',String(opening))})});
 
 
-const lightbox=document.getElementById('photoLightbox');
+
+// Photo story cards use only the captions already chosen for the gallery.
+const memoryStory=document.getElementById('memoryStory');
+gallery.addEventListener('contextmenu',event=>{const tile=event.target.closest('.tile');if(!tile)return;event.preventDefault();const caption=tile.querySelector('.memory-caption');const award=tile.querySelector('.favorite-award');document.getElementById('memoryStoryTitle').textContent=award?award.textContent:'A favourite memory';document.getElementById('memoryStoryText').textContent=caption?caption.textContent+' — a little moment Bcha chose to keep in this universe.':'A little moment saved in this gallery, just because it matters.';memoryStory.classList.add('open')});
+document.getElementById('closeMemoryStory').addEventListener('click',()=>memoryStory.classList.remove('open'));
+memoryStory.addEventListener('click',event=>{if(event.target===memoryStory)memoryStory.classList.remove('open')});
+const monthlyWishes=['May this year begin with hope, calm and a hundred little reasons to smile. ♡','May you feel appreciated, supported and proud of how far you have come. 🌷','May fresh beginnings bring you courage and lovely surprises. ✨','May your effort bloom into progress, one steady step at a time. 🌱','May ordinary days give you extraordinary little memories. ♡','May you find time for laughter, rest and everything that makes you happy. 🌙','May the second half of the year bring clarity and confidence. ⭐','May you keep believing in your dreams and in your own strength. 🦋','May every challenge teach you something and every win feel special. 💗','May kindness find its way back to you in unexpected ways. ✨','May you end the year feeling stronger, wiser and loved. ♡','May the next chapter bring peace, beautiful opportunities and happy memories. 🎀'];
+document.querySelectorAll('.month-card').forEach(card=>{const month=Number(card.dataset.month);const unlock=new Date(2027,month,20,0,0,0,0);const available=Date.now()>=unlock.getTime();card.disabled=!available;card.querySelector('span').textContent=available?'Tap to open your wish':'Opens on 20 '+unlock.toLocaleString('en',{month:'long'})+' 2027';card.addEventListener('click',()=>{if(Date.now()<unlock.getTime())return;document.getElementById('monthWish').textContent=monthlyWishes[month];document.getElementById('monthWish').classList.add('open')})});
+const printButton=document.getElementById('printKeepsake');
+printButton.addEventListener('click',()=>{document.body.classList.add('printing');window.print()});
+window.addEventListener('afterprint',()=>document.body.classList.remove('printing'));
+\nconst lightbox=document.getElementById('photoLightbox');
 const lightboxImage=document.getElementById('lightboxImage');
 const lightboxLabel=document.getElementById('lightboxLabel');
 function closePhoto(){lightbox.classList.remove('open');lightboxImage.removeAttribute('src');document.body.style.overflow=''}
