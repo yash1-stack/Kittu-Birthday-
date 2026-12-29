@@ -302,7 +302,19 @@ body.birthday-celebrating #birthdayCelebration{display:block}
  <div class="future-note">Some days stay special because of what they mean to us. The story keeps going from here. ♡</div>
 </section>
 
-<section id="reasons" class="reveal">
+
+<section id="little-museum" class="reveal">
+ <div class="heading"><div class="eyebrow">A few things worth keeping</div><h2>Our little museum</h2><p>Not every memory needs a date on a calendar to deserve its own place. ♡</p></div>
+ <div class="museum-grid">
+  <article class="museum-item"><span>🎡</span><b>The beginning</b><p>Two first memories — the mela and the Patanjali store.</p></article>
+  <article class="museum-item"><span>🏫</span><b>School days</b><p>Baba International School and the confession that changed the story.</p></article>
+  <article class="museum-item"><span>💬</span><b>Little conversations</b><p>WhatsApp, calls, Snapchat, Duora and Instagram.</p></article>
+  <article class="museum-item"><span>🏰</span><b>Jaipur</b><p>Nahargarh Fort, City Palace and Hawa Mahal.</p></article>
+  <article class="museum-item"><span>🌲</span><b>Nainital</b><p>Mall Road, Naina Devi Temple, Kainchi Dham and Corbett.</p></article>
+  <article class="museum-item"><span>💃</span><b>28 December 2024</b><p>The annual function, two dances and one tiny lipstick memory.</p></article>
+ </div>
+</section>
+\n<section id="reasons" class="reveal">
  <div class="heading"><div class="eyebrow">05 · A few reminders</div><h2>Reasons to celebrate you</h2><p>18 little reminders, for the days you need an extra reason to smile.</p></div>
  <div class="reasons love-grid">
   <div class="reason"><b>01 · My favourite smile</b><span>You're my favourite reason to smile.</span></div>
@@ -430,7 +442,7 @@ I love you Mera bcha 💗
 
 
 <div class="memory-story" id="memoryStory" role="dialog" aria-modal="true" aria-label="Story behind this photo"><div class="memory-story-card"><div class="eyebrow">A little memory, kept close</div><h3 id="memoryStoryTitle">A favourite photo</h3><p id="memoryStoryText"></p><button class="btn" id="closeMemoryStory" type="button">CLOSE ✧</button></div></div>
-\n<div id="photoLightbox" role="dialog" aria-modal="true" aria-label="Memory photo viewer"><button type="button" id="closeLightbox" aria-label="Close photo">×</button><img id="lightboxImage" alt="Selected memory"><div class="lightbox-label" id="lightboxLabel"></div></div>
+\n<div id="photoLightbox" role="dialog" aria-modal="true" aria-label="Memory photo viewer"><button type="button" id="closeLightbox" aria-label="Close photo">×</button><img id="lightboxImage" alt="Selected memory"><div class="lightbox-label" id="lightboxLabel"></div><button type="button" id="storyFromPhoto" class="btn" style="position:absolute;bottom:48px;right:20px;top:auto;width:auto;height:auto;border-radius:30px;font-size:10px">STORY BEHIND THIS PHOTO ✧</button></div>
 <div id="birthdayCelebration" aria-hidden="true"><span class="celebration-spark" style="--x:6%;--size:18px;--duration:5.8s;--delay:0s;--drift:22px">✦</span><span class="celebration-spark" style="--x:17%;--size:14px;--duration:6.5s;--delay:.4s;--drift:-18px">♡</span><span class="celebration-spark" style="--x:28%;--size:20px;--duration:5.5s;--delay:.8s;--drift:30px">✧</span><span class="celebration-spark" style="--x:39%;--size:15px;--duration:6.2s;--delay:.2s;--drift:-25px">✦</span><span class="celebration-spark" style="--x:50%;--size:21px;--duration:5.9s;--delay:1s;--drift:16px">♡</span><span class="celebration-spark" style="--x:61%;--size:16px;--duration:6.6s;--delay:.6s;--drift:-22px">✧</span><span class="celebration-spark" style="--x:72%;--size:19px;--duration:5.7s;--delay:1.2s;--drift:25px">✦</span><span class="celebration-spark" style="--x:83%;--size:15px;--duration:6.3s;--delay:.3s;--drift:-16px">♡</span><span class="celebration-spark" style="--x:94%;--size:20px;--duration:5.6s;--delay:.9s;--drift:20px">✧</span></div>
 <footer>Made by your bacha ♥<br><span class="eyebrow">20 · 01 · 2027</span><br><span class="note">You're my favourite reason to smile. A little universe, made with lots of love.</span></footer>
 <script>
@@ -498,6 +510,8 @@ const lightboxImage=document.getElementById('lightboxImage');
 const lightboxLabel=document.getElementById('lightboxLabel');
 function closePhoto(){lightbox.classList.remove('open');lightboxImage.removeAttribute('src');document.body.style.overflow=''}
 gallery.addEventListener('click',event=>{const tile=event.target.closest('.tile');if(!tile)return;const img=tile.querySelector('img');if(!img)return;lightboxImage.src=img.src;lightboxImage.alt=img.alt;const memoryCaption=tile.querySelector('.memory-caption');lightboxLabel.textContent='MEMORY '+String(Number(tile.dataset.slot)||0).padStart(2,'0')+(memoryCaption?'  ·  '+memoryCaption.textContent:'');lightbox.classList.add('open');document.body.style.overflow='hidden';document.getElementById('closeLightbox').focus()});
+
+document.getElementById('storyFromPhoto').addEventListener('click',()=>{document.getElementById('memoryStoryTitle').textContent=lightboxLabel.textContent||'A favourite memory';document.getElementById('memoryStoryText').textContent='A little moment Bcha chose to keep in this universe. Every photo here has its own place in the story. ♡';memoryStory.classList.add('open')});
 document.getElementById('closeLightbox').addEventListener('click',closePhoto);
 lightbox.addEventListener('click',event=>{if(event.target===lightbox)closePhoto()});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&lightbox.classList.contains('open'))closePhoto()});
