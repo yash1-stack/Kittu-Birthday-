@@ -159,7 +159,7 @@ body.birthday-celebrating #birthdayCelebration{display:block}
 
 
 /* A tiny birthday cake, drawn in CSS */
-.birthday-cake{position:relative;width:220px;height:190px;margin:8px auto 18px;filter:drop-shadow(0 12px 18px #0004)}
+.birthday-cake{position:relative;width:220px;height:190px;margin:8px auto 18px;filter:drop-shadow(0 12px 18px #0004);animation:cakeFloat 4.8s ease-in-out infinite;transform-origin:50% 75%;will-change:transform}
 .cake-layer{position:absolute;left:50%;transform:translateX(-50%);border:2px solid #f8c4d9;box-shadow:inset 0 -8px 0 #d97ca5,inset 0 7px 0 #ffe5ee}
 .cake-layer-top{top:69px;width:150px;height:49px;border-radius:13px 13px 17px 17px;background:linear-gradient(110deg,#ffb8d4,#f28db7)}
 .cake-layer-bottom{top:111px;width:184px;height:53px;border-radius:13px 13px 22px 22px;background:linear-gradient(110deg,#f7a4c5,#dc79a8)}
@@ -169,16 +169,16 @@ body.birthday-celebrating #birthdayCelebration{display:block}
 .cake-plate{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);width:212px;height:13px;border-radius:50%;background:linear-gradient(#f8e7f0,#b9a1c6);box-shadow:0 5px 10px #0003}
 .cake-candles{position:absolute;z-index:4;top:20px;left:50%;transform:translateX(-50%);display:flex;gap:24px}
 .candle{position:relative;width:9px;height:43px;border-radius:3px;background:repeating-linear-gradient(135deg,#fff0f5 0 5px,#dca8ff 5px 9px);box-shadow:0 0 0 1px #b879a0}
-.candle i{position:absolute;left:50%;top:-15px;width:10px;height:15px;transform:translateX(-50%);border-radius:70% 30% 65% 35%;background:radial-gradient(ellipse at 55% 65%,#fff8b5 0 22%,#ffb54e 48%,#ff6d88 75%);box-shadow:0 0 13px 4px #ffb45b99;animation:candleFlicker .8s ease-in-out infinite alternate}
+ .candle i{position:absolute;left:50%;top:-15px;width:10px;height:15px;transform:translateX(-50%);border-radius:70% 30% 65% 35%;background:radial-gradient(ellipse at 55% 65%,#fff8b5 0 22%,#ffb54e 48%,#ff6d88 75%);box-shadow:0 0 13px 4px #ffb45b99;animation:candleFlicker 1.25s ease-in-out infinite alternate;transition:opacity .55s ease,transform .55s ease,filter .55s ease}
 @keyframes candleFlicker{from{transform:translateX(-50%) rotate(-5deg) scale(.92)}to{transform:translateX(-50%) rotate(5deg) scale(1.08)}}
 .birthday-cake.blown .candle i{display:none}.birthday-cake.blown{animation:cakeCelebrate .55s ease}
 @keyframes cakeCelebrate{50%{transform:translateY(-5px) scale(1.025)}}
 .cake-sparkle{position:absolute;color:#ffe2a8;text-shadow:0 0 12px #ffd98c;font-size:20px}.cake-sparkle-one{left:4px;top:65px}.cake-sparkle-two{right:0;top:104px}
-.cake-wish-button{margin:0 auto 4px}.cake-wish-note{min-height:25px;color:#ffe4ef;font:12px Arial,sans-serif;letter-spacing:.04em}
+.cake-wish-button{margin:0 auto 4px;transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease,background .35s ease}.cake-wish-button:active{transform:scale(.97)}.cake-wish-note{min-height:25px;color:#ffe4ef;font:12px Arial,sans-serif;letter-spacing:.04em}
 @media(max-width:420px){.birthday-cake{transform:scale(.92);margin-bottom:8px}.birthday-cake.blown{animation:cakeCelebrate .55s ease}}
 
-.cake-confetti{position:absolute;z-index:8;top:45px;color:#ffd9eb;font-size:15px;pointer-events:none;animation:cakeConfettiFall 1.1s ease-out forwards;text-shadow:0 0 9px #ffadd0}
-@keyframes cakeConfettiFall{to{transform:translateY(var(--fall)) rotate(var(--spin));opacity:0}}
+ .cake-confetti{position:absolute;z-index:8;top:45px;color:#ffd9eb;font-size:15px;pointer-events:none;animation:cakeConfettiFall 1.45s cubic-bezier(.16,.7,.3,1) forwards;text-shadow:0 0 9px #ffadd0;will-change:transform,opacity}
+@keyframes cakeConfettiFall{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate3d(0,var(--fall),0) rotate(var(--spin));opacity:0}}
 </style>
 </head>
 <body class="pin-locked">
@@ -409,7 +409,7 @@ const galleryImages=["assets/gallery/01.jpg", "assets/gallery/02.jpg", "assets/g
 galleryImages.forEach((src,i)=>{const tile=document.createElement('div');tile.className='tile filled';tile.dataset.slot=i+1;const img=document.createElement('img');img.src=src;img.alt='Memory '+(i+1);img.loading=i<4?'eager':'lazy';img.decoding='async';tile.appendChild(img);const num=document.createElement('span');num.className='num';num.textContent='MEMORY '+String(i+1).padStart(2,'0');tile.appendChild(num);const awards={1:'MERA PATAKHA',2:'PICTURE PERFECT',5:'NEVER FORGET THIS ONE',12:'MOST PRECIOUS · LAAL PARI',13:'BEST SMILE',20:'MERI LAXMI',21:'MERA BCHA',23:'MOST ELEGANT',25:'MOST BEAUTIFUL',26:'CUTEST',30:'FAVOURITE MEMORY'};const captions={1:'Last year Diwali ka patakha',2:'Tour wali photo — kamaal lag rahi thi',5:'Surprise on WhatsApp',12:'Mama ki shaadi ki safed/laal pari',13:'Bhut pyaari smile — pighal gye hm',15:'Ye bhi bhut acha h, bhut pyaari lg rhi ho',20:'Is Diwali ki meri dilwali Laxmi',21:'WhatsApp wala mera bcha',23:'Bhut mst lg rhi thi — so elegant',25:'Bhut sundr lg rhi thi meri Laxmi',26:'Bhut pyaari lg rhi ho, cute ekdm mera paara sa bcha',30:'Hum sath sath h',35:'Meri devi mandir me'};if(awards[i+1]){tile.classList.add('favorite-photo');const award=document.createElement('span');award.className='favorite-award';award.textContent=awards[i+1];tile.appendChild(award)}if(captions[i+1]){tile.classList.add('has-memory-caption');const caption=document.createElement('span');caption.className='memory-caption';caption.textContent=captions[i+1];tile.appendChild(caption)}gallery.appendChild(tile)});
 
 const blowCandlesButton=document.getElementById('blowCandlesButton');
-blowCandlesButton.addEventListener('click',()=>{const cake=document.getElementById('birthdayCake');const note=document.getElementById('cakeWishNote');const blown=cake.classList.toggle('blown');blowCandlesButton.textContent=blown?'LIGHT THE CANDLES AGAIN ✨':'MAKE A WISH & BLOW THE CANDLES ✨';note.textContent=blown?'Wish made! May your year be full of beautiful surprises. ♡':'';if(blown){for(let i=0;i<14;i++){const bit=document.createElement('span');bit.className='cake-confetti';bit.textContent=['✦','✧','♡','•'][i%4];bit.style.left=(8+Math.random()*84)+'%';bit.style.setProperty('--fall', (35+Math.random()*55)+'px');bit.style.setProperty('--spin',(Math.random()*220-110)+'deg');cake.appendChild(bit);setTimeout(()=>bit.remove(),1250)}}});
+blowCandlesButton.addEventListener('click',()=>{const cake=document.getElementById('birthdayCake');const note=document.getElementById('cakeWishNote');const blown=cake.classList.toggle('blown');blowCandlesButton.textContent=blown?'LIGHT THE CANDLES AGAIN ✨':'MAKE A WISH & BLOW THE CANDLES ✨';note.textContent=blown?'Wish made! May your year be full of beautiful surprises. ♡':'';if(blown){for(let i=0;i<14;i++){const bit=document.createElement('span');bit.className='cake-confetti';bit.textContent=['✦','✧','♡','•'][i%4];bit.style.left=(8+Math.random()*84)+'%';bit.style.setProperty('--fall', (35+Math.random()*55)+'px');bit.style.setProperty('--spin',(Math.random()*220-110)+'deg');cake.appendChild(bit);setTimeout(()=>bit.remove(),1550)}}});
 const birthdayUnlock=new Date('2027-01-20T00:00:00+05:30').getTime();
 const previewMode=true;
 let birthdayCelebrationStarted=false;
