@@ -7,7 +7,8 @@
 <title>For Kittu ✦ A Little Universe</title>
 <style>
 :root{--bg:#100d20;--ink:#fff5fa;--muted:#c8bdd4;--pink:#ffadd0;--lav:#c9b8ff;--gold:#f7dfb0;--line:#ffffff24;--panel:#ffffff0b}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body.pin-locked{overflow:hidden}body.pin-locked>#stars,body.pin-locked>nav,body.pin-locked>header,body.pin-locked>section,body.pin-locked>footer{visibility:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 50% -10%,#49305e 0,transparent 48%),radial-gradient(ellipse at 0 65%,#2c1b42 0,transparent 40%),#100d20}
 #stars{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.65;background-image:radial-gradient(1px 1px at 20px 30px,#fff 98%,transparent),radial-gradient(2px 2px at 130px 80px,#ffd6e8 98%,transparent),radial-gradient(1px 1px at 70px 150px,#fff 98%,transparent);background-size:190px 190px;animation:drift 35s linear infinite}
 @keyframes drift{to{transform:translateY(-190px)}}@keyframes float{50%{transform:translateY(-10px)}}@keyframes glow{50%{text-shadow:0 0 32px #ff9fc877,0 0 70px #bca3ff55}}
@@ -181,11 +182,20 @@ body.birthday-celebrating #birthdayCelebration{display:block}
 
  .cake-confetti{position:absolute;z-index:8;top:45px;color:#ffd9eb;font-size:15px;pointer-events:none;animation:cakeConfettiFall 1.45s cubic-bezier(.16,.7,.3,1) forwards;text-shadow:0 0 9px #ffadd0;will-change:transform,opacity}
 @keyframes cakeConfettiFall{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate3d(0,var(--fall),0) rotate(var(--spin));opacity:0}}
+#pinGate{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#49305e 0,transparent 55%),#100d20;text-align:center}
+.pin-card{width:min(100%,420px);padding:34px 25px;border:1px solid #ffffff28;border-radius:25px;background:#ffffff0b;box-shadow:0 22px 80px #0006}
+.pin-card h2{font-weight:400;color:#ffe3ef;font-size:34px;margin:10px 0}.pin-card p{color:var(--muted);line-height:1.7}.pin-card input{display:block;width:100%;margin:22px 0 12px;padding:15px;border:1px solid #ffadd077;border-radius:12px;background:#160f27;color:#fff;text-align:center;font-size:22px;letter-spacing:.4em;outline:none}.pin-card button{width:100%;border:1px solid #d9a6ca88;border-radius:30px;padding:14px;background:linear-gradient(110deg,#ffadd02b,#c9b8ff2b);color:#fff;font:12px Arial,sans-serif;letter-spacing:.1em}.pin-error{min-height:22px;color:#ffb6d4!important;font-size:13px}body.pin-locked{overflow:hidden}body.pin-locked>#stars,body.pin-locked>nav,body.pin-locked>header,body.pin-locked>section,body.pin-locked>footer{visibility:hidden}
+.pin-card p{color:var(--muted);line-height:1.7}.pin-card input{display:block;width:100%;margin:22px 0 12px;padding:15px;border:1px solid #ffadd077;border-radius:12px;background:#160f27;color:#fff;text-align:center;font-size:22px;letter-spacing:.4em;outline:none}.pin-card button{width:100%;border:1px solid #d9a6ca88;border-radius:30px;padding:14px;background:linear-gradient(110deg,#ffadd02b,#c9b8ff2b);color:#fff;font:12px Arial,sans-serif;letter-spacing:.1em}.pin-error{min-height:22px;color:#ffb6d4!important;font-size:13px}body.pin-locked{overflow:hidden}body.pin-locked>#stars,body.pin-locked>nav,body.pin-locked>header,body.pin-locked>section,body.pin-locked>footer{visibility:hidden}
+undefined
+undefined
+undefined
+.pin-error{min-height:22px;color:#ffb6d4!important;font-size:13px}body.pin-locked{overflow:hidden}body.pin-locked>#stars,body.pin-locked>nav,body.pin-locked>header,body.pin-locked>section,body.pin-locked>footer{visibility:hidden}
 </style>
 </head>
-<body>
+<body class="pin-locked">
 <div id="shootingStars" aria-hidden="true"><span class="shooting-star"></span><span class="shooting-star"></span><span class="shooting-star"></span></div>
 
+<div id="pinGate"><div class="pin-card"><div class="eyebrow">A little universe, just for you</div><div class="moon">☾</div><h2>For Kittu</h2><p>This little corner has a tiny secret. Enter the code to step inside. ♡</p><form id="pinForm"><input id="sitePin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" aria-label="Four digit access code" autocomplete="off"><button type="submit">OPEN MY LITTLE UNIVERSE ✧</button></form><p class="pin-error" id="pinError" aria-live="polite"></p></div></div>
 <div id="stars"></div>
 <nav class="nav"><a class="brand" href="#">✦ for Kittu</a><a href="#letter">A little note ↓</a></nav>
 <header class="hero">
@@ -408,6 +418,8 @@ I love you Mera bcha 💗
 <div id="birthdayCelebration" aria-hidden="true"><span class="celebration-spark" style="--x:6%;--size:18px;--duration:5.8s;--delay:0s;--drift:22px">✦</span><span class="celebration-spark" style="--x:17%;--size:14px;--duration:6.5s;--delay:.4s;--drift:-18px">♡</span><span class="celebration-spark" style="--x:28%;--size:20px;--duration:5.5s;--delay:.8s;--drift:30px">✧</span><span class="celebration-spark" style="--x:39%;--size:15px;--duration:6.2s;--delay:.2s;--drift:-25px">✦</span><span class="celebration-spark" style="--x:50%;--size:21px;--duration:5.9s;--delay:1s;--drift:16px">♡</span><span class="celebration-spark" style="--x:61%;--size:16px;--duration:6.6s;--delay:.6s;--drift:-22px">✧</span><span class="celebration-spark" style="--x:72%;--size:19px;--duration:5.7s;--delay:1.2s;--drift:25px">✦</span><span class="celebration-spark" style="--x:83%;--size:15px;--duration:6.3s;--delay:.3s;--drift:-16px">♡</span><span class="celebration-spark" style="--x:94%;--size:20px;--duration:5.6s;--delay:.9s;--drift:20px">✧</span></div>
 <footer>Made by your bacha ♥<br><span class="eyebrow">20 · 01 · 2027</span><br><span class="note">You're my favourite reason to smile. A little universe, made with lots of love.</span></footer>
 <script>
+const accessPin='2027';
+document.getElementById('pinForm').addEventListener('submit',event=>{event.preventDefault();const field=document.getElementById('sitePin');if(field.value.trim()===accessPin){document.body.classList.remove('pin-locked');document.getElementById('pinGate').style.display='none';field.value=''}else{document.getElementById('pinError').textContent='That code is not quite right. Try again ♡';field.select()}});
 const gallery=document.getElementById('gallery');
 const galleryImages=["assets/gallery/01.jpg", "assets/gallery/02.jpg", "assets/gallery/03.jpg", "assets/gallery/04.jpg", "assets/gallery/05.jpg", "assets/gallery/06.jpg", "assets/gallery/07.png", "assets/gallery/08.jpg", "assets/gallery/09.jpg", "assets/gallery/10.jpg", "assets/gallery/11.jpg", "assets/gallery/12.jpg", "assets/gallery/13.jpg", "assets/gallery/14.jpg", "assets/gallery/15.jpg", "assets/gallery/16.jpg", "assets/gallery/17.jpg", "assets/gallery/18.jpg", "assets/gallery/19.jpg", "assets/gallery/20.jpg", "assets/gallery/21.jpg", "assets/gallery/22.jpg", "assets/gallery/23.png", "assets/gallery/24.jpg", "assets/gallery/25.jpg", "assets/gallery/26.png", "assets/gallery/27.jpg", "assets/gallery/28.jpg", "assets/gallery/29.jpg", "assets/gallery/30.jpg", "assets/gallery/31.jpg", "assets/gallery/32.png", "assets/gallery/33.jpg", "assets/gallery/34.jpg", "assets/gallery/35.jpg", "assets/gallery/36.png", "assets/gallery/37.jpg", "assets/gallery/38.jpg", "assets/gallery/39.png", "assets/gallery/40.jpg"];
 galleryImages.forEach((src,i)=>{const tile=document.createElement('div');tile.className='tile filled';tile.dataset.slot=i+1;const img=document.createElement('img');img.src=src;img.alt='Memory '+(i+1);img.loading=i<4?'eager':'lazy';img.decoding='async';tile.appendChild(img);const num=document.createElement('span');num.className='num';num.textContent='MEMORY '+String(i+1).padStart(2,'0');tile.appendChild(num);const awards={1:'MERA PATAKHA',2:'PICTURE PERFECT',5:'NEVER FORGET THIS ONE',12:'MOST PRECIOUS · LAAL PARI',13:'BEST SMILE',20:'MERI LAXMI',21:'MERA BCHA',23:'MOST ELEGANT',25:'MOST BEAUTIFUL',26:'CUTEST',30:'FAVOURITE MEMORY'};const captions={1:'Last year Diwali ka patakha',2:'Tour wali photo — kamaal lag rahi thi',5:'Surprise on WhatsApp',12:'Mama ki shaadi ki safed/laal pari',13:'Bhut pyaari smile — pighal gye hm',15:'Ye bhi bhut acha h, bhut pyaari lg rhi ho',20:'Is Diwali ki meri dilwali Laxmi',21:'WhatsApp wala mera bcha',23:'Bhut mst lg rhi thi — so elegant',25:'Bhut sundr lg rhi thi meri Laxmi',26:'Bhut pyaari lg rhi ho, cute ekdm mera paara sa bcha',30:'Hum sath sath h',35:'Meri devi mandir me'};if(awards[i+1]){tile.classList.add('favorite-photo');const award=document.createElement('span');award.className='favorite-award';award.textContent=awards[i+1];tile.appendChild(award)}if(captions[i+1]){tile.classList.add('has-memory-caption');const caption=document.createElement('span');caption.className='memory-caption';caption.textContent=captions[i+1];tile.appendChild(caption)}gallery.appendChild(tile)});
@@ -415,25 +427,11 @@ galleryImages.forEach((src,i)=>{const tile=document.createElement('div');tile.cl
 const blowCandlesButton=document.getElementById('blowCandlesButton');
 blowCandlesButton.addEventListener('click',()=>{const cake=document.getElementById('birthdayCake');const note=document.getElementById('cakeWishNote');const afterglow=document.getElementById('cakeAfterglow');const blown=cake.classList.toggle('blown');blowCandlesButton.textContent=blown?'LIGHT THE CANDLES AGAIN ✨':'MAKE A WISH & BLOW THE CANDLES ✨';note.textContent=blown?'Wish made! May your year be full of beautiful surprises. ♡':'';afterglow.classList.toggle('open',blown);if(blown){for(let i=0;i<14;i++){const bit=document.createElement('span');bit.className='cake-confetti';bit.textContent=['✦','✧','♡','•'][i%4];bit.style.left=(8+Math.random()*84)+'%';bit.style.setProperty('--fall', (35+Math.random()*55)+'px');bit.style.setProperty('--spin',(Math.random()*220-110)+'deg');cake.appendChild(bit);setTimeout(()=>bit.remove(),1550)}}});
 const birthdayUnlock=new Date('2027-01-20T00:00:00+05:30').getTime();
-const previewMode=true;
-let birthdayCelebrationStarted=false;
-function startBirthdayCelebration(now){
- if(now<birthdayUnlock||birthdayCelebrationStarted)return;
- birthdayCelebrationStarted=true;
- document.body.classList.add('birthday-celebrating');
- window.setTimeout(()=>document.body.classList.remove('birthday-celebrating'),7000);
-}
-function updateLocks(now){
- startBirthdayCelebration(now);
- document.getElementById('birthdayMorningNote').classList.toggle('open',now>=birthdayUnlock);
- const unlocked=previewMode || now>=birthdayUnlock;
- document.getElementById('galleryLocked').style.display=unlocked?'none':'block';
- document.getElementById('galleryUnlocked').classList.toggle('open',unlocked);
- document.getElementById('surpriseLocked').style.display=unlocked?'none':'block';
- document.getElementById('surpriseUnlocked').classList.toggle('open',unlocked);
-}
-function tick(){const now=Date.now(),diff=birthdayUnlock-now;updateLocks(now);if(diff<=0){document.getElementById('countmsg').textContent='It is your special day, Kittu! Happy Birthday!';['days','hours','minutes','seconds'].forEach(x=>document.getElementById(x).textContent='0');return}const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);document.getElementById('days').textContent=d;document.getElementById('hours').textContent=h;document.getElementById('minutes').textContent=m;document.getElementById('seconds').textContent=s}
-document.getElementById('countdown').style.display='none';tick();
+function tick(){const diff=birthdayUnlock-Date.now();if(diff<=0){document.getElementById('countmsg').textContent='It is your special day, Kittu! Happy Birthday!';['days','hours','minutes','seconds'].forEach(x=>document.getElementById(x).textContent='0');return}const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);document.getElementById('days').textContent=d;document.getElementById('hours').textContent=h;document.getElementById('minutes').textContent=m;document.getElementById('seconds').textContent=s}
+tick();window.setInterval(tick,1000);
+document.getElementById('birthdayMorningNote').classList.add('open');
+document.getElementById('galleryLocked').style.display='none';document.getElementById('galleryUnlocked').classList.add('open');
+document.getElementById('surpriseLocked').style.display='none';document.getElementById('surpriseUnlocked').classList.add('open');
 
 document.getElementById('revealBtn').addEventListener('click',()=>{document.getElementById('hiddenNote').classList.toggle('open');document.getElementById('revealBtn').textContent=document.getElementById('hiddenNote').classList.contains('open')?'CLOSE SURPRISE':'UNWRAP YOUR SURPRISE ✨'});
 const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
