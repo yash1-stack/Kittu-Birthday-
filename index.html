@@ -36,9 +36,6 @@ footer{text-align:center;padding:60px 20px 75px;color:#a99bb9;font-size:12px;lin
 .surprise-photos img{width:100%;height:260px;object-fit:contain;border-radius:16px;border:1px solid #ffb6d455}
 #customMessage:empty{display:none}
 .preview-ribbon{position:fixed;z-index:9999;top:10px;left:50%;transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:#ffb6d4;color:#24142e;font-size:12px;font-weight:700;box-shadow:0 5px 25px #0005}
-#pinGate{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#49305e 0,transparent 55%),#100d20;text-align:center}
-.pin-card{width:min(100%,420px);padding:34px 25px;border:1px solid #ffffff28;border-radius:25px;background:#ffffff0b;box-shadow:0 22px 80px #0006}
-.pin-card h2{font-weight:400;color:#ffe3ef;font-size:34px;margin:10px 0}.pin-card p{color:var(--muted);line-height:1.7}.pin-card input{display:block;width:100%;margin:22px 0 12px;padding:15px;border:1px solid #ffadd077;border-radius:12px;background:#160f27;color:#fff;text-align:center;font-size:22px;letter-spacing:.4em;outline:none}.pin-card button{width:100%;border:1px solid #d9a6ca88;border-radius:30px;padding:14px;background:linear-gradient(110deg,#ffadd02b,#c9b8ff2b);color:#fff;font:12px Arial,sans-serif;letter-spacing:.1em}.pin-error{min-height:22px;color:#ffb6d4!important;font-size:13px}body.pin-locked{overflow:hidden}body.pin-locked>#stars,body.pin-locked>nav,body.pin-locked>header,body.pin-locked>section,body.pin-locked>footer{visibility:hidden}
 @media(max-width:650px){.surprise-photos{grid-template-columns:1fr 1fr}.surprise-photos img{height:210px}.surprise-photos img:last-child{grid-column:1/-1;max-width:70%;justify-self:center}}
 
 
@@ -186,9 +183,9 @@ body.birthday-celebrating #birthdayCelebration{display:block}
 @keyframes cakeConfettiFall{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate3d(0,var(--fall),0) rotate(var(--spin));opacity:0}}
 </style>
 </head>
-<body class="pin-locked">
+<body>
 <div id="shootingStars" aria-hidden="true"><span class="shooting-star"></span><span class="shooting-star"></span><span class="shooting-star"></span></div>
-<div id="pinGate"><div class="pin-card"><div class="eyebrow">A little universe, just for you</div><div class="moon">☾</div><h2>For Kittu</h2><p>This little corner has a tiny secret. Enter the code to step inside. ♡</p><form id="pinForm" onsubmit="event.preventDefault();const field=document.getElementById('sitePin');if(field.value.trim()==='2027'){document.body.classList.remove('pin-locked');document.getElementById('pinGate').style.display='none';field.value='';}else{document.getElementById('pinError').textContent='That code is not quite right. Try again ♡';field.select();}return false;"><input id="sitePin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" aria-label="Four digit access code" autocomplete="off"><button type="submit">OPEN MY LITTLE UNIVERSE ✧</button></form><p class="pin-error" id="pinError" aria-live="polite"></p></div></div>
+
 <div id="stars"></div>
 <nav class="nav"><a class="brand" href="#">✦ for Kittu</a><a href="#letter">A little note ↓</a></nav>
 <header class="hero">
